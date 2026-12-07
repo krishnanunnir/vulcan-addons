@@ -23,7 +23,7 @@ jobs:
       - name: Build official extension APKs
         run: |
           mkdir -p dist
-          for ext in vulcan-weather-extension vulcan-desk-extension vulcan-horizon-extension vulcan-pulse-extension; do
+          for ext in vulcan-weather-extension vulcan-desk-extension vulcan-horizon-extension vulcan-pulse-extension vulcan-tasks-extension vulcan-currency-extension vulcan-quotes-extension; do
             echo "=== Building $ext ==="
             (cd "official-extensions/$ext" && chmod +x gradlew && ./gradlew assembleDebug --no-daemon)
             cp "official-extensions/$ext/app/build/outputs/apk/debug/app-debug.apk" "dist/${ext}.apk"

@@ -73,6 +73,7 @@ const catalog = {
     cards: e.cards || [],
     permissions: e.permissions || [],
     tags: e.tags,
+    screenshot: e.screenshot || null,
     sourceUrl: e.sourceUrl,
     downloadUrl: e.downloadUrl,
     sha256: e.sha256 || null

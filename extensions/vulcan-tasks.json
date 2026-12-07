@@ -1,0 +1,22 @@
+{
+  "slug": "vulcan-tasks",
+  "name": "Vulcan Tasks",
+  "packageId": "dev.vulcanlauncher.ext.tasks",
+  "version": "0.1.0",
+  "description": "Zero-permission offline checklist with inline check-off right on your Home card, task progress ring, and td search.",
+  "author": "krishnanunnir",
+  "authorUrl": "https://github.com/krishnanunnir",
+  "official": true,
+  "protocol": 1,
+  "capabilities": ["glance", "card", "search"],
+  "searchPrefix": "td",
+  "cards": [
+    { "id": "today", "label": "Today's Tasks", "size": "5x2" },
+    { "id": "ring", "label": "Task Ring", "size": "2x2" }
+  ],
+  "permissions": [],
+  "tags": ["offline", "tasks", "checklist", "productivity"],
+  "screenshot": "screenshots/vulcan-tasks.png",
+  "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-tasks-extension",
+  "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases"
+}

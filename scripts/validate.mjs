@@ -307,12 +307,19 @@ function validateExtensionListing(filePath, errors) {
   if (data.sha256 !== undefined && (typeof data.sha256 !== "string" || !SHA256_RE.test(data.sha256))) {
     errors.push(`${rel}: "sha256" must be a 64-character hex string`);
   }
+  if (data.screenshot !== undefined) {
+    if (typeof data.screenshot !== "string" || !/^screenshots\/[a-z0-9-]+\.(png|webp|jpg)$/.test(data.screenshot)) {
+      errors.push(`${rel}: "screenshot" must match screenshots/<slug>.(png|webp|jpg)`);
+    } else if (!fs.existsSync(path.join(ROOT, "docs", data.screenshot))) {
+      errors.push(`${rel}: screenshot file docs/${data.screenshot} does not exist`);
+    }
+  }
   return data;
 }
 
 function checkNoStrayBinaries(dir, errors) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "build" || entry.name === ".gradle") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       checkNoStrayBinaries(full, errors);

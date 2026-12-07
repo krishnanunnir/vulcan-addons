@@ -2,7 +2,7 @@
   "version": 1,
   "counts": {
     "cards": 9,
-    "extensions": 4
+    "extensions": 7
   },
   "cards": [
     {
@@ -591,6 +591,48 @@
   ],
   "extensions": [
     {
+      "slug": "vulcan-currency",
+      "name": "Vulcan Currency",
+      "packageId": "dev.vulcanlauncher.ext.currency",
+      "version": "0.1.0",
+      "description": "Free ECB exchange rates via Frankfurter (no API key) with inline Swap/Refresh and instant fx search conversion (e.g. fx 100 usd inr).",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "protocol": 1,
+      "capabilities": [
+        "glance",
+        "card",
+        "search"
+      ],
+      "searchPrefix": "fx",
+      "cards": [
+        {
+          "id": "rates",
+          "label": "Exchange Rates",
+          "size": "5x2"
+        },
+        {
+          "id": "pair",
+          "label": "Primary Pair",
+          "size": "2x1"
+        }
+      ],
+      "permissions": [
+        "INTERNET"
+      ],
+      "tags": [
+        "currency",
+        "finance",
+        "converter",
+        "search"
+      ],
+      "screenshot": "screenshots/vulcan-currency.png",
+      "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-currency-extension",
+      "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases",
+      "sha256": null
+    },
+    {
       "slug": "vulcan-desk",
       "name": "Vulcan Desk",
       "packageId": "dev.vulcanlauncher.ext.desk",
@@ -625,6 +667,7 @@
         "habits",
         "notes"
       ],
+      "screenshot": "screenshots/vulcan-desk.png",
       "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-desk-extension",
       "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases",
       "sha256": null
@@ -669,6 +712,7 @@
         "clocks",
         "calendar"
       ],
+      "screenshot": "screenshots/vulcan-horizon.png",
       "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-horizon-extension",
       "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases",
       "sha256": null
@@ -713,7 +757,88 @@
         "battery",
         "system"
       ],
+      "screenshot": "screenshots/vulcan-pulse.png",
       "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-pulse-extension",
+      "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases",
+      "sha256": null
+    },
+    {
+      "slug": "vulcan-quotes",
+      "name": "Vulcan Quotes",
+      "packageId": "dev.vulcanlauncher.ext.quotes",
+      "version": "0.1.0",
+      "description": "Zero-permission offline daily quotes (Dieter Rams, Stoics, builders) with inline Prev/Next/Copy buttons and q search.",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "protocol": 1,
+      "capabilities": [
+        "glance",
+        "card",
+        "search"
+      ],
+      "searchPrefix": "q",
+      "cards": [
+        {
+          "id": "daily",
+          "label": "Daily Quote",
+          "size": "5x2"
+        },
+        {
+          "id": "compact",
+          "label": "Compact Quote",
+          "size": "5x1"
+        }
+      ],
+      "permissions": [],
+      "tags": [
+        "offline",
+        "quotes",
+        "minimal",
+        "reading"
+      ],
+      "screenshot": "screenshots/vulcan-quotes.png",
+      "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-quotes-extension",
+      "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases",
+      "sha256": null
+    },
+    {
+      "slug": "vulcan-tasks",
+      "name": "Vulcan Tasks",
+      "packageId": "dev.vulcanlauncher.ext.tasks",
+      "version": "0.1.0",
+      "description": "Zero-permission offline checklist with inline check-off right on your Home card, task progress ring, and td search.",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "protocol": 1,
+      "capabilities": [
+        "glance",
+        "card",
+        "search"
+      ],
+      "searchPrefix": "td",
+      "cards": [
+        {
+          "id": "today",
+          "label": "Today's Tasks",
+          "size": "5x2"
+        },
+        {
+          "id": "ring",
+          "label": "Task Ring",
+          "size": "2x2"
+        }
+      ],
+      "permissions": [],
+      "tags": [
+        "offline",
+        "tasks",
+        "checklist",
+        "productivity"
+      ],
+      "screenshot": "screenshots/vulcan-tasks.png",
+      "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-tasks-extension",
       "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases",
       "sha256": null
     },
@@ -753,6 +878,7 @@
         "forecast",
         "glance"
       ],
+      "screenshot": "screenshots/vulcan-weather.png",
       "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-weather-extension",
       "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases",
       "sha256": null

@@ -16,6 +16,7 @@
   ],
   "permissions": [],
   "tags": ["offline", "focus", "habits", "notes"],
+  "screenshot": "screenshots/vulcan-desk.png",
   "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-desk-extension",
   "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases"
 }

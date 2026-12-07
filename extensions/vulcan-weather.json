@@ -16,6 +16,7 @@
   ],
   "permissions": ["INTERNET"],
   "tags": ["weather", "forecast", "glance"],
+  "screenshot": "screenshots/vulcan-weather.png",
   "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-weather-extension",
   "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases"
 }

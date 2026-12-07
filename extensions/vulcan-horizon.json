@@ -17,6 +17,7 @@
   ],
   "permissions": [],
   "tags": ["offline", "time", "clocks", "calendar"],
+  "screenshot": "screenshots/vulcan-horizon.png",
   "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-horizon-extension",
   "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases"
 }

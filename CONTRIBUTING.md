@@ -65,6 +65,7 @@ Do **not** commit `.apk` binaries to git. Host your releases on GitHub Releases,
   ],
   "permissions": [],
   "tags": ["offline", "utility"],
+  "screenshot": "screenshots/my-extension.png",
   "sourceUrl": "https://github.com/you/my-vulcan-extension",
   "downloadUrl": "https://github.com/you/my-vulcan-extension/releases/latest",
   "sha256": "optional-64-char-hex-sha256-of-apk"
@@ -73,5 +74,6 @@ Do **not** commit `.apk` binaries to git. Host your releases on GitHub Releases,
 
 **Extension rules:**
 - `permissions` must honestly match every `<uses-permission>` in your `AndroidManifest.xml` (use `[]` if zero-permission offline).
+- Optional `"screenshot": "screenshots/<slug>.png"` must be an extension-card-only screenshot committed under `docs/screenshots/<slug>.png`.
 - `sourceUrl` and `downloadUrl` must be `https://` URLs.
 - Run `node scripts/validate.mjs` before opening your PR.

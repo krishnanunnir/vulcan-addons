@@ -17,6 +17,7 @@
   ],
   "permissions": [],
   "tags": ["offline", "telemetry", "battery", "system"],
+  "screenshot": "screenshots/vulcan-pulse.png",
   "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-pulse-extension",
   "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases"
 }
