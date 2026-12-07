@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Strict zero-dependency validator for vulcan-addons.
- * Mirrors dev.vulcanlauncher.model.Cards.kt & Extensions.kt rules.
+ * Strict zero-dependency validator for vulcan-addons (Cards directory).
+ * Mirrors dev.vulcanlauncher.model.Cards.kt & CardBlocks.kt rules.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -28,7 +28,6 @@ const EXT_SYMBOLS = new Set([
 const BLOCK_TYPES = new Set(["hero", "ring", "clock", "columns", "sparkline", "dots", "rows", "chips"]);
 const PARAM_TYPES = new Set(["text", "int", "toggle", "choice", "tz", "date"]);
 const REFRESH_MODES = new Set(["static", "minute", "battery", "screen"]);
-const CAPABILITIES = new Set(["glance", "card", "search"]);
 
 const SLUG_RE = /^[a-z][a-z0-9-]{1,40}$/;
 const CARD_ID_RE = /^[a-z][a-z0-9_-]{0,31}$/;
@@ -36,9 +35,6 @@ const PARAM_KEY_RE = /^[a-zA-Z][a-zA-Z0-9_-]{0,31}$/;
 const SIZE_RE = /^[2-6]x[1-6]$/;
 const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 const TAG_RE = /^[a-z0-9][a-z0-9-]{0,23}$/;
-const PKG_RE = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*){2,}$/;
-const PERM_RE = /^[A-Z][A-Z0-9_]{1,63}$/;
-const SHA256_RE = /^[0-9a-fA-F]{64}$/;
 const SVG_CHARS_RE = /^[MmLlHhVvCcSsQqTtAaZz0-9.,+\-\s]+$/;
 
 function utf8Bytes(str) {
@@ -73,7 +69,7 @@ function validateSymbol(raw) {
   if (raw == null || raw === "") return null;
   if (typeof raw !== "string") return "symbol must be a string";
   const s = raw.trim();
-  if (s.includes("{") && s.includes("}")) return null; // token-resolved symbol
+  if (s.includes("{") && s.includes("}")) return null;
   if (EXT_SYMBOLS.has(s)) return null;
   if (s.startsWith("svg:") || s.startsWith("svgf:")) {
     return validateSvgPath(s.slice(s.indexOf(":") + 1).trim());
@@ -240,91 +236,14 @@ function validateCardListing(filePath, errors) {
   return data;
 }
 
-function validateExtensionListing(filePath, errors) {
-  const rel = path.relative(ROOT, filePath);
-  const expectedSlug = path.basename(filePath, ".json");
-  let data;
-  try {
-    data = JSON.parse(fs.readFileSync(filePath, "utf8"));
-  } catch (e) {
-    errors.push(`${rel}: invalid JSON (${e.message})`);
-    return null;
-  }
-  if (!data || typeof data !== "object" || Array.isArray(data)) {
-    errors.push(`${rel}: root must be an object`);
-    return null;
-  }
-  if (data.slug !== expectedSlug || !SLUG_RE.test(data.slug)) {
-    errors.push(`${rel}: "slug" must match filename "${expectedSlug}" and ${SLUG_RE}`);
-  }
-  if (typeof data.name !== "string" || data.name.trim().length < 1 || data.name.length > 50) {
-    errors.push(`${rel}: "name" must be 1..50 chars`);
-  }
-  if (typeof data.packageId !== "string" || !PKG_RE.test(data.packageId)) {
-    errors.push(`${rel}: "packageId" must be a valid Android applicationId`);
-  }
-  if (typeof data.version !== "string" || data.version.trim().length < 1 || data.version.length > 32) {
-    errors.push(`${rel}: "version" must be 1..32 chars`);
-  }
-  if (typeof data.description !== "string" || data.description.trim().length < 4 || data.description.length > 220) {
-    errors.push(`${rel}: "description" must be 4..220 chars`);
-  }
-  if (typeof data.author !== "string" || data.author.trim().length < 1 || data.author.length > 40) {
-    errors.push(`${rel}: "author" must be 1..40 chars`);
-  }
-  if (data.authorUrl !== undefined && !isHttpsUrl(data.authorUrl)) {
-    errors.push(`${rel}: "authorUrl" must be a valid https:// URL`);
-  }
-  if (data.protocol !== 1) {
-    errors.push(`${rel}: "protocol" must be 1`);
-  }
-  if (!Array.isArray(data.capabilities) || !data.capabilities.length || !data.capabilities.every(c => CAPABILITIES.has(c))) {
-    errors.push(`${rel}: "capabilities" must be a non-empty subset of glance, card, search`);
-  }
-  if (!Array.isArray(data.permissions) || !data.permissions.every(p => typeof p === "string" && PERM_RE.test(p))) {
-    errors.push(`${rel}: "permissions" must be an array of Android permission names (e.g. "INTERNET") or []`);
-  }
-  if (data.cards !== undefined) {
-    if (!Array.isArray(data.cards)) {
-      errors.push(`${rel}: "cards" must be an array`);
-    } else {
-      data.cards.forEach((c, i) => {
-        if (!c || typeof c.id !== "string" || typeof c.label !== "string" || !SIZE_RE.test(c.size || "")) {
-          errors.push(`${rel}: cards[${i}] must have id, label, and valid size`);
-        }
-      });
-    }
-  }
-  if (!Array.isArray(data.tags) || data.tags.length < 1 || data.tags.length > 6 || !data.tags.every(t => typeof t === "string" && TAG_RE.test(t))) {
-    errors.push(`${rel}: "tags" must be 1..6 lowercase tags`);
-  }
-  if (!isHttpsUrl(data.sourceUrl)) {
-    errors.push(`${rel}: "sourceUrl" must be a valid https:// URL`);
-  }
-  if (!isHttpsUrl(data.downloadUrl)) {
-    errors.push(`${rel}: "downloadUrl" must be a valid https:// URL`);
-  }
-  if (data.sha256 !== undefined && (typeof data.sha256 !== "string" || !SHA256_RE.test(data.sha256))) {
-    errors.push(`${rel}: "sha256" must be a 64-character hex string`);
-  }
-  if (data.screenshot !== undefined) {
-    if (typeof data.screenshot !== "string" || !/^screenshots\/[a-z0-9-]+\.(png|webp|jpg)$/.test(data.screenshot)) {
-      errors.push(`${rel}: "screenshot" must match screenshots/<slug>.(png|webp|jpg)`);
-    } else if (!fs.existsSync(path.join(ROOT, "docs", data.screenshot))) {
-      errors.push(`${rel}: screenshot file docs/${data.screenshot} does not exist`);
-    }
-  }
-  return data;
-}
-
 function checkNoStrayBinaries(dir, errors) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "build" || entry.name === ".gradle") continue;
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       checkNoStrayBinaries(full, errors);
     } else if (/\.(apk|aab|keystore|jks)$/i.test(entry.name)) {
-      errors.push(`${path.relative(ROOT, full)}: binary APK/keystore files must not be committed to git (use GitHub Releases)`);
+      errors.push(`${path.relative(ROOT, full)}: binary files are not allowed in this repository`);
     }
   }
 }
@@ -334,32 +253,17 @@ export function validateRepo() {
   checkNoStrayBinaries(ROOT, errors);
 
   const cardsDir = path.join(ROOT, "cards");
-  const extsDir = path.join(ROOT, "extensions");
   const cardFiles = fs.existsSync(cardsDir)
     ? fs.readdirSync(cardsDir).filter(f => f.endsWith(".json")).sort().map(f => path.join(cardsDir, f))
     : [];
-  const extFiles = fs.existsSync(extsDir)
-    ? fs.readdirSync(extsDir).filter(f => f.endsWith(".json")).sort().map(f => path.join(extsDir, f))
-    : [];
 
   const cards = [];
-  const exts = [];
-  const pkgIds = new Set();
-
   for (const f of cardFiles) {
     const c = validateCardListing(f, errors);
     if (c) cards.push(c);
   }
-  for (const f of extFiles) {
-    const e = validateExtensionListing(f, errors);
-    if (e) {
-      if (pkgIds.has(e.packageId)) errors.push(`${path.relative(ROOT, f)}: duplicate packageId "${e.packageId}"`);
-      pkgIds.add(e.packageId);
-      exts.push(e);
-    }
-  }
 
-  return { ok: errors.length === 0, errors, cards, extensions: exts };
+  return { ok: errors.length === 0, errors, cards };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -369,5 +273,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const err of res.errors) console.error("  - " + err);
     process.exit(1);
   }
-  console.log(`Validated ${res.cards.length} cards and ${res.extensions.length} extensions — all OK.`);
+  console.log(`Validated ${res.cards.length} cards — all OK.`);
 }

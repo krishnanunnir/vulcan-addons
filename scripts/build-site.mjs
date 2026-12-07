@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds docs/catalog.json from validated cards/*.json and extensions/*.json.
+ * Builds docs/catalog.json from validated cards/*.json.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -37,8 +37,7 @@ if (!res.ok) {
 const catalog = {
   version: 1,
   counts: {
-    cards: res.cards.length,
-    extensions: res.extensions.length
+    cards: res.cards.length
   },
   cards: res.cards.sort(byOfficialThenName).map(c => {
     const compact = JSON.stringify(c.card);
@@ -57,35 +56,15 @@ const catalog = {
       editorLink: `https://vulcanlauncher.dev/cards/#c=${hash}`,
       card: c.card
     };
-  }),
-  extensions: res.extensions.sort(byOfficialThenName).map(e => ({
-    slug: e.slug,
-    name: e.name,
-    packageId: e.packageId,
-    version: e.version,
-    description: e.description,
-    author: e.author,
-    authorUrl: e.authorUrl || null,
-    official: Boolean(e.official),
-    protocol: e.protocol,
-    capabilities: e.capabilities,
-    searchPrefix: e.searchPrefix || null,
-    cards: e.cards || [],
-    permissions: e.permissions || [],
-    tags: e.tags,
-    screenshot: e.screenshot || null,
-    sourceUrl: e.sourceUrl,
-    downloadUrl: e.downloadUrl,
-    sha256: e.sha256 || null
-  }))
+  })
 };
 
 const json = JSON.stringify(catalog, null, 2) + "\n";
 
 if (dryRun) {
-  console.log(`Dry run OK: ${catalog.counts.cards} cards, ${catalog.counts.extensions} extensions (${Buffer.byteLength(json, "utf8")} B).`);
+  console.log(`Dry run OK: ${catalog.counts.cards} cards (${Buffer.byteLength(json, "utf8")} B).`);
 } else {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, json, "utf8");
-  console.log(`Wrote docs/catalog.json (${catalog.counts.cards} cards, ${catalog.counts.extensions} extensions).`);
+  console.log(`Wrote docs/catalog.json (${catalog.counts.cards} cards).`);
 }

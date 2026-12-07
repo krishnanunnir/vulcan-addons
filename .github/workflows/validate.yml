@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate cards, extensions, and security rules
+      - name: Validate cards and security rules
         run: node scripts/validate.mjs
       - name: Dry-run catalog build
         run: node scripts/build-site.mjs --dry-run
