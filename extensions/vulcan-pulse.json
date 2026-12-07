@@ -1,0 +1,22 @@
+{
+  "slug": "vulcan-pulse",
+  "name": "Vulcan Pulse",
+  "packageId": "dev.vulcanlauncher.ext.pulse",
+  "version": "0.1.0",
+  "description": "Zero-permission local Android battery, RAM, storage and uptime telemetry (search prefix sys).",
+  "author": "krishnanunnir",
+  "authorUrl": "https://github.com/krishnanunnir",
+  "official": true,
+  "protocol": 1,
+  "capabilities": ["glance", "card", "search"],
+  "searchPrefix": "sys",
+  "cards": [
+    { "id": "system", "label": "System Monitor", "size": "5x2" },
+    { "id": "battery", "label": "Battery Pill", "size": "2x1" },
+    { "id": "storage", "label": "RAM & Storage", "size": "5x1" }
+  ],
+  "permissions": [],
+  "tags": ["offline", "telemetry", "battery", "system"],
+  "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-pulse-extension",
+  "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases"
+}

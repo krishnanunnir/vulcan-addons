@@ -1,0 +1,46 @@
+{
+  "slug": "year-progress",
+  "name": "Year Progress",
+  "description": "12-month dot matrix with exact year percentage, week count, and today's progress.",
+  "author": "krishnanunnir",
+  "authorUrl": "https://github.com/krishnanunnir",
+  "official": true,
+  "tags": ["time", "progress", "minimal"],
+  "card": {
+    "v": 1,
+    "id": "year-progress",
+    "name": "Year Progress",
+    "size": "5x2",
+    "refresh": "minute",
+    "params": {
+      "badge": { "type": "text", "label": "Badge", "default": "Q{date.quarter} · {date.month_short}" },
+      "showSubStats": { "type": "toggle", "label": "Show week / month / today", "default": true }
+    },
+    "blocks": [
+      {
+        "type": "hero",
+        "label": "{date.year} PROGRESS",
+        "value": "{year.pct1}%",
+        "detail": "Day {year.day} of {year.days} · {year.days_left} days left",
+        "badge": "{param.badge}",
+        "tone": "accent",
+        "progress": "{year.pct}"
+      },
+      {
+        "type": "dots",
+        "source": "year.months",
+        "labels": ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+        "altText": "Month {date.month} of 12"
+      },
+      {
+        "type": "columns",
+        "when": "{param.showSubStats}",
+        "items": [
+          { "label": "WEEK", "value": "{date.week}/{date.weeks_in_year}" },
+          { "label": "MONTH", "value": "{month.pct}%" },
+          { "label": "TODAY", "value": "{day.pct}%" }
+        ]
+      }
+    ]
+  }
+}

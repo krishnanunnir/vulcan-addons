@@ -1,0 +1,55 @@
+{
+  "slug": "now-playing",
+  "name": "Now Playing",
+  "description": "Midnight vinyl media player with custom SVG transport icons, playback status, and next event.",
+  "author": "krishnanunnir",
+  "authorUrl": "https://github.com/krishnanunnir",
+  "official": true,
+  "tags": ["media", "music", "svg", "dark"],
+  "card": {
+    "v": 1,
+    "id": "now-playing",
+    "name": "Now Playing",
+    "size": "5x2",
+    "refresh": "minute",
+    "colors": {
+      "bg": "#15191F",
+      "text": "#F2F5F8",
+      "accent": "#5CC8FF"
+    },
+    "blocks": [
+      {
+        "type": "hero",
+        "label": "NOW PLAYING",
+        "value": "{media.title}",
+        "detail": "{media.artist} · {next_event.title} ({next_event.in})",
+        "badge": "{media.state}",
+        "tone": "accent",
+        "symbol": "svg:M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 7a3 3 0 1 1-3 3a3 3 0 0 1 3-3Zm0 2a1 1 0 1 0 1 1a1 1 0 0 0-1-1Z"
+      },
+      {
+        "type": "chips",
+        "items": [
+          {
+            "label": "Prev",
+            "symbol": "svgf:M6 5h2.5v14H6zM18 5.5v13L9.5 12z",
+            "actionId": "media:prev",
+            "inline": true
+          },
+          {
+            "label": "Play / Pause",
+            "symbol": "svgf:M6 5l9 7-9 7zM17 5h2.5v14H17z",
+            "actionId": "media:toggle",
+            "inline": true
+          },
+          {
+            "label": "Next",
+            "symbol": "svgf:M6 5.5L14.5 12L6 18.5zM15.5 5H18v14h-2.5z",
+            "actionId": "media:next",
+            "inline": true
+          }
+        ]
+      }
+    ]
+  }
+}

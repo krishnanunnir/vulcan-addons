@@ -1,0 +1,40 @@
+{
+  "slug": "focus-timer",
+  "name": "Focus Timer",
+  "description": "Warm dark 25-minute Pomodoro sprint chronometer with inline Start/Pause and Reset controls.",
+  "author": "krishnanunnir",
+  "authorUrl": "https://github.com/krishnanunnir",
+  "official": true,
+  "tags": ["focus", "timer", "productivity", "dark"],
+  "card": {
+    "v": 1,
+    "id": "focus-timer",
+    "name": "Focus Timer",
+    "size": "4x2",
+    "refresh": "static",
+    "colors": {
+      "bg": "#1E1D1B",
+      "text": "#F4F1EA",
+      "accent": "#E8721C"
+    },
+    "blocks": [
+      {
+        "type": "hero",
+        "label": "DEEP WORK",
+        "value": "{timer.focus.remaining}",
+        "detail": "{time.greeting} · Tap Start for a 25m sprint",
+        "badge": "{timer.focus.state}",
+        "tone": "accent",
+        "chronometerTargetMs": "{timer.focus.target_ms}",
+        "countDown": true
+      },
+      {
+        "type": "chips",
+        "items": [
+          { "label": "Start / Pause", "symbol": "play", "actionId": "timer:focus:toggle:25", "inline": true },
+          { "label": "Reset", "symbol": "refresh", "actionId": "timer:focus:reset", "inline": true }
+        ]
+      }
+    ]
+  }
+}

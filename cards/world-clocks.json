@@ -1,0 +1,34 @@
+{
+  "slug": "world-clocks",
+  "name": "World Clocks",
+  "description": "Four configurable time zones with automatic day/night sun and moon symbols.",
+  "author": "krishnanunnir",
+  "authorUrl": "https://github.com/krishnanunnir",
+  "official": true,
+  "tags": ["clock", "travel", "time"],
+  "card": {
+    "v": 1,
+    "id": "world-clocks",
+    "name": "World Clocks",
+    "size": "5x1",
+    "refresh": "minute",
+    "params": {
+      "c1": { "type": "tz", "label": "City 1", "default": "Asia/Kolkata" },
+      "c2": { "type": "tz", "label": "City 2", "default": "Asia/Tokyo" },
+      "c3": { "type": "tz", "label": "City 3", "default": "Europe/London" },
+      "c4": { "type": "tz", "label": "City 4", "default": "America/New_York" },
+      "use24h": { "type": "toggle", "label": "24-hour time", "default": true }
+    },
+    "blocks": [
+      {
+        "type": "columns",
+        "items": [
+          { "label": "{tz.@c1.code}", "symbol": "{tz.@c1.symbol}", "value": "{tz.@c1.time}" },
+          { "label": "{tz.@c2.code}", "symbol": "{tz.@c2.symbol}", "value": "{tz.@c2.time}" },
+          { "label": "{tz.@c3.code}", "symbol": "{tz.@c3.symbol}", "value": "{tz.@c3.time}" },
+          { "label": "{tz.@c4.code}", "symbol": "{tz.@c4.symbol}", "value": "{tz.@c4.time}" }
+        ]
+      }
+    ]
+  }
+}

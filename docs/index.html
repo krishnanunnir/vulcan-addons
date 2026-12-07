@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vulcan Addons — Cards &amp; Extensions for Vulcan Launcher</title>
+<meta name="description" content="Browse offline Vulcan Cards with live Android previews and open-source Vulcan Launcher Extensions with transparent permissions.">
+<link rel="canonical" href="https://addon.vulcanlauncher.dev/">
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --stage: #F4F2EE;
+    --surface: #EDEAE4;
+    --surface-hover: #E3DFD7;
+    --rule: #E2DFD8;
+    --ink: #1A1B1D;
+    --ink-2: #62666D;
+    --signal: #E8721C;
+    --ok-bg: #E5F3E7;
+    --ok: #256428;
+    --warn-bg: #FBF0DF;
+    --warn: #9A4E0B;
+    --font: "Figtree", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font: 400 14px/1.5 var(--font); -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; color: inherit; }
+  a { color: inherit; text-underline-offset: .2em; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  /* Header */
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    min-height: 58px; padding: 10px 24px;
+    border-bottom: 1px solid var(--rule);
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(10px);
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    text-decoration: none; font-weight: 700; font-size: 15.5px; letter-spacing: -.015em;
+  }
+  .brand svg { width: 26px; height: 26px; border-radius: 7px; display: block; flex: none; }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 34px; padding: 0 13px; border-radius: 8px;
+    border: 1px solid transparent; background: var(--surface);
+    font-size: 13.5px; font-weight: 500; text-decoration: none; cursor: pointer;
+    white-space: nowrap; transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--surface-hover); }
+  .btn.ghost { background: none; }
+  .btn.ghost:hover { background: var(--stage); }
+  .btn.outline { background: var(--bg); border-color: var(--rule); }
+  .btn.outline:hover { border-color: var(--ink); }
+  .btn.primary { background: var(--ink); color: #FFFFFF; font-weight: 600; }
+  .btn.primary:hover { background: #2F3136; }
+  .btn.sm { min-height: 30px; padding: 0 10px; font-size: 12.5px; border-radius: 7px; }
+
+  /* Main layout */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 72px; }
+
+  .intro {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 18px; padding-bottom: 24px; border-bottom: 1px solid var(--rule);
+  }
+  .intro h1 {
+    margin: 0; font-size: clamp(26px, 3.6vw, 34px); font-weight: 700;
+    letter-spacing: -.028em; line-height: 1.12;
+  }
+  .intro p { margin: 8px 0 0; max-width: 60ch; color: var(--ink-2); font-size: 15px; }
+
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    margin-top: 22px; margin-bottom: 28px;
+  }
+  .seg {
+    display: inline-flex; padding: 3px; border-radius: 9px;
+    background: var(--stage); border: 1px solid var(--rule); gap: 2px;
+  }
+  .seg button {
+    border: 0; background: none; padding: 5px 12px; border-radius: 6px;
+    font-size: 13px; font-weight: 500; color: var(--ink-2); cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--bg); color: var(--ink); font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  }
+  .search {
+    flex: 1; min-width: 200px; max-width: 340px; min-height: 36px;
+    padding: 0 12px; border-radius: 9px; border: 1px solid var(--rule);
+    background: var(--bg); font-size: 13.5px;
+  }
+  .search:focus { border-color: var(--ink); outline: none; }
+  .controls-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    margin: 34px 0 14px;
+  }
+  .sec-head:first-of-type { margin-top: 4px; }
+  .sec-head h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
+  .sec-head span { font-size: 13px; color: var(--ink-2); }
+
+  /* Cards Gallery Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+  }
+  .item-tile {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--rule); border-radius: 16px; background: var(--bg);
+    overflow: hidden; transition: border-color .15s;
+  }
+  .item-tile:hover { border-color: #C5C0B6; }
+
+  .preview-mat {
+    min-height: 224px; padding: 20px 16px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(155deg, #E2DED6 0%, #D1CCC2 100%);
+    position: relative;
+  }
+  .preview-mat.dark-mat {
+    background: radial-gradient(120% 100% at 30% 10%, #2F2D29, #1A1917);
+  }
+  .size-pill {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
+    color: var(--ink-2); background: rgba(255, 255, 255, .78);
+    padding: 2px 7px; border-radius: 999px;
+  }
+  .preview-mat.dark-mat .size-pill {
+    color: rgba(255, 255, 255, .82); background: rgba(0, 0, 0, .38);
+  }
+  .card-holder { width: 100%; display: flex; justify-content: center; align-items: center; }
+
+  .tile-body { display: flex; flex-direction: column; gap: 10px; padding: 15px 16px 16px; flex: 1; }
+  .tile-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tile-title { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: var(--stage); color: var(--ink-2);
+  }
+  .badge.official { background: #FCEADE; color: #A64809; }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .tile-meta { margin-left: auto; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .tile-desc { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 11.5px; color: var(--ink-2); background: var(--stage);
+    padding: 2px 8px; border-radius: 6px;
+  }
+  .tile-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-top: auto; padding-top: 6px;
+  }
+
+  /* Extensions Grid */
+  .ext-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .ext-tile {
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 18px; border: 1px solid var(--rule); border-radius: 16px; background: var(--bg);
+  }
+  .ext-tile:hover { border-color: #C5C0B6; }
+  .ext-pkg { font: 12px/1.3 var(--mono); color: var(--ink-2); word-break: break-all; }
+  .ext-cards-list {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 10px 12px; border-radius: 10px; background: var(--stage);
+    font-size: 12px; color: var(--ink);
+  }
+  .ext-card-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--rule);
+    font-weight: 500;
+  }
+  .ext-card-chip span { color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 11px; }
+
+  /* Android-faithful Vulcan Card Renderer */
+  .vc-card {
+    border-radius: 20px; display: flex; flex-direction: column; position: relative; overflow: hidden;
+    font-family: "Roboto", system-ui, sans-serif; color: inherit;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .07);
+  }
+  .vc-body { display: flex; flex-direction: column; width: 100%; height: 100%; }
+  .vc-body.single-visual { align-items: center; justify-content: center; }
+  .vc-sub { font-size: 13px; line-height: 1.3; }
+  .vc-footer { font-size: 12px; margin-top: 10px; line-height: 1.2; }
+  .vc-hero-label { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
+  .vc-hero-row { display: flex; align-items: center; margin-top: 2px; min-width: 0; }
+  .vc-hero-val { font-weight: 300; letter-spacing: -.03em; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .vc-hero-badge { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; border-radius: 12px; padding: 4px 10px; white-space: nowrap; line-height: 1.15; flex: none; margin-left: auto; }
+  .vc-hero-detail { font-size: 13px; line-height: 1.3; padding-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vc-prog { height: 5px; border-radius: 3px; overflow: hidden; margin-top: 7px; width: 100%; }
+  .vc-prog-fill { height: 100%; border-radius: 3px; transition: width .2s; }
+  .vc-cols { display: flex; align-items: center; width: 100%; }
+  .vc-col-item { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 4px; }
+  .vc-col-lbl { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+  .vc-col-val { font-weight: 500; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .vc-dots { display: flex; align-items: center; width: 100%; }
+  .vc-dot-item { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .vc-dot-lbl { font-size: 10px; text-transform: uppercase; padding-top: 4px; line-height: 1; }
+  .vc-rows { display: flex; flex-direction: column; width: 100%; }
+  .vc-row { display: flex; flex-direction: column; justify-content: center; border-radius: 8px; border: 0; background: none; text-align: left; width: 100%; font: inherit; color: inherit; }
+  .vc-row-main { display: flex; align-items: center; width: 100%; min-width: 0; }
+  .vc-row-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .vc-row-title { font-size: 15px; line-height: 1.25; }
+  .vc-row-sub { font-size: 13px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vc-row-val { font-size: 14px; font-weight: 500; padding-left: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vc-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+  .vc-chips::-webkit-scrollbar { display: none; }
+  .vc-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 13px; border-radius: 16px; border: 0; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; flex: none; }
+  .vc-chip:hover { filter: brightness(.94); }
+  .vc-spark-labels { display: flex; justify-content: space-between; font-size: 11px; padding-top: 2px; line-height: 1.2; }
+  .vc-canvas-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .vc-canvas-wrap canvas { display: block; }
+
+  .empty {
+    padding: 40px 20px; text-align: center; color: var(--ink-2);
+    border: 1px dashed var(--rule); border-radius: 14px;
+  }
+
+  /* JSON inspect dialog */
+  dialog {
+    background: var(--bg); color: var(--ink); border: 1.5px solid var(--ink);
+    border-radius: 14px; width: min(640px, calc(100% - 28px)); padding: 20px;
+  }
+  dialog::backdrop { background: rgba(26, 27, 29, .4); }
+  dialog h3 { margin: 0 0 6px; font-size: 17px; }
+  dialog pre {
+    margin: 12px 0; padding: 14px; border-radius: 10px;
+    background: var(--stage); border: 1px solid var(--rule);
+    font: 12.5px/1.55 var(--mono); max-height: 380px; overflow: auto;
+  }
+  .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; }
+
+  footer {
+    max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px;
+    border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--ink-2);
+  }
+  footer .links { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translate(-50%, 14px);
+    background: var(--ink); color: #FFFFFF; padding: 9px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; z-index: 40;
+    transition: opacity .18s, transform .25s;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 600px) {
+    .bar { padding: 10px 14px; }
+    .wrap { padding: 24px 14px 56px; }
+    .cards-grid, .ext-grid { grid-template-columns: 1fr; }
+    .controls-right { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="16" fill="#2A2A28"/><g transform="translate(-18 -18)"><path fill="#E8721C" d="M30.08,58.44 A23.92,23.92 0 0 1 77.92,58.44 Z"/><path fill="none" stroke="#E9E7E2" stroke-width="5.06" stroke-linecap="round" d="M31.92,66.72 H76.08"/></g></svg>
+    Vulcan Addons
+  </a>
+  <nav class="nav" aria-label="Site links">
+    <a class="btn ghost" href="https://vulcanlauncher.dev/">Vulcan</a>
+    <a class="btn ghost" href="https://vulcanlauncher.dev/cards/">Card Maker</a>
+    <a class="btn primary" href="https://github.com/krishnanunnir/vulcan-addons/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Submit via PR</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <h1>Cards &amp; Extensions for Vulcan Launcher</h1>
+      <p>Vulcan stays 100% offline with zero internet permission. Browse declarative JSON cards with live Android previews — paste a link into <b>Settings → Cards</b> — or install open-source extension APKs with explicit permissions.</p>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Filter addons">
+    <div class="seg" role="group" aria-label="Category" id="tabSeg">
+      <button data-tab="all" aria-pressed="true">All</button>
+      <button data-tab="cards" aria-pressed="false" id="tabCards">Cards</button>
+      <button data-tab="extensions" aria-pressed="false" id="tabExts">Extensions</button>
+    </div>
+    <input type="search" class="search" id="searchInput" placeholder="Filter by name, tag, author…" aria-label="Filter addons">
+    <div class="controls-right">
+      <div class="seg" role="group" aria-label="Card preview theme" id="themeSeg">
+        <button data-dark="false" aria-pressed="true">Light</button>
+        <button data-dark="true" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="cardsSection">
+    <div class="sec-head">
+      <h2>Cards</h2>
+      <span id="cardsHint">Pure JSON · 0 permissions · Interactive preview</span>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <section id="extsSection">
+    <div class="sec-head">
+      <h2>Extensions</h2>
+      <span id="extsHint">Android APKs · Protocol v1 · Source &amp; permissions listed</span>
+    </div>
+    <div class="ext-grid" id="extsGrid"></div>
+  </section>
+
+  <div class="empty" id="emptyState" hidden>No addons match your filter.</div>
+</main>
+
+<footer>
+  <span>Curated via GitHub pull requests · Zero tracking · Zero third-party ads</span>
+  <div class="links">
+    <a href="./catalog.json">catalog.json</a>
+    <a href="https://github.com/krishnanunnir/vulcan-addons" target="_blank" rel="noopener">GitHub Repo</a>
+    <a href="https://vulcanlauncher.dev/cards/">Card Maker</a>
+    <a href="https://vulcanlauncher.dev/">vulcanlauncher.dev</a>
+  </div>
+</footer>
+
+<dialog id="jsonDlg" aria-labelledby="jsonDlgTitle">
+  <h3 id="jsonDlgTitle">Card JSON</h3>
+  <pre id="jsonDlgPre"></pre>
+  <div class="dlg-foot">
+    <button class="btn outline" id="jsonDlgCopy">Copy JSON</button>
+    <button class="btn primary" id="jsonDlgClose">Close</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+/* ============================================================================
+ * 1. Minimal Vulcan Card Engine & Renderer (parity with vulcanlauncher.dev/cards)
+ * ==========================================================================*/
+const MONTH_SHORTS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTH_FULL_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const WEEKDAY_SHORTS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const WEEKDAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+const WORLD_TZ_PRESETS = [
+  { code: "BLR", tzId: "Asia/Kolkata" }, { code: "TYO", tzId: "Asia/Tokyo" },
+  { code: "LON", tzId: "Europe/London" }, { code: "NYC", tzId: "America/New_York" },
+  { code: "SF", tzId: "America/Los_Angeles" }, { code: "BER", tzId: "Europe/Berlin" },
+  { code: "DXB", tzId: "Asia/Dubai" }, { code: "SIN", tzId: "Asia/Singapore" },
+  { code: "SYD", tzId: "Australia/Sydney" }, { code: "PAR", tzId: "Europe/Paris" },
+  { code: "TOR", tzId: "America/Toronto" }, { code: "SEL", tzId: "Asia/Seoul" }
+];
+const TZ_BY_CODE = Object.fromEntries(WORLD_TZ_PRESETS.map(p => [p.code, p]));
+const TZ_BY_ID = Object.fromEntries(WORLD_TZ_PRESETS.map(p => [p.tzId, p]));
+
+const EXT_SYMBOL_SET = new Set([
+  "sun","cloud","partly_cloudy","rain","storm","snow","moon","wind","droplet","flame",
+  "clock","search","star","bolt","globe","link","info","folder","apps","notifications",
+  "home","person","sparkle","settings","download","check","lock","refresh","edit",
+  "play","pause","prev","next"
+]);
+
+const SVG_PATH_CHARS = /^[MmLlHhVvCcSsQqTtAaZz0-9.,+\-\s]+$/;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const pad2 = n => String(n).padStart(2, "0");
+const format24h = (h, m) => `${pad2(h)}:${pad2(m)}`;
+const format12h = (h, m) => `${h % 12 || 12}:${pad2(m)}`;
+const getDayOfYear = d => Math.floor((d - new Date(d.getFullYear(), 0, 1)) / 86400000) + 1;
+const getDaysInYear = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365;
+const getDaysInMonth = (y, mIdx) => new Date(y, mIdx + 1, 0).getDate();
+const getWeekOfYear = d => Math.floor((Math.floor((d - new Date(d.getFullYear(), 0, 1)) / 86400000) + new Date(d.getFullYear(), 0, 1).getDay()) / 7) + 1;
+
+function sanitizeCardId(raw) {
+  return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").replace(/^[^a-z]+/, "").slice(0, 32);
+}
+function sanitizeSymbol(raw) {
+  if (typeof raw !== "string") return null;
+  const s = raw.trim();
+  if (EXT_SYMBOL_SET.has(s)) return s;
+  if (s.startsWith("svg:") || s.startsWith("svgf:")) {
+    const idx = s.indexOf(":");
+    const body = s.slice(idx + 1).trim();
+    if (body.length > 0 && body.length <= 512 && SVG_PATH_CHARS.test(body)) return `${s.slice(0, idx)}:${body}`;
+  }
+  return null;
+}
+function sanitizeHexColor(raw) {
+  return typeof raw === "string" && /^#[0-9a-fA-F]{6}$/.test(raw.trim()) ? raw.trim().toUpperCase() : null;
+}
+function hexToRgba(hex, a) {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+function inkOn(hex) {
+  const n = parseInt(hex.replace("#", ""), 16);
+  const lin = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+  const l = .2126 * lin((n >> 16) & 255) + .7152 * lin((n >> 8) & 255) + .0722 * lin(n & 255) + .05;
+  return l / .0587 > 1.05 / l ? "#15171A" : "#FFFFFF";
+}
+
+function symbolSvg(name, color = "currentColor", size = 20) {
+  const s = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">`;
+  const f = inner => s + inner + "</svg>";
+  if (typeof name === "string" && name.startsWith("svg:")) return f(`<path d="${esc(name.slice(4).trim())}"/>`);
+  if (typeof name === "string" && name.startsWith("svgf:")) return f(`<path d="${esc(name.slice(5).trim())}" fill="${color}" stroke="none"/>`);
+  switch (name) {
+    case "sun": {
+      let rays = "";
+      for (let k = 0; k < 8; k++) {
+        const t = k * Math.PI / 4;
+        rays += `<line x1="${(12 + 7 * Math.cos(t)).toFixed(2)}" y1="${(12 + 7 * Math.sin(t)).toFixed(2)}" x2="${(12 + 9.5 * Math.cos(t)).toFixed(2)}" y2="${(12 + 9.5 * Math.sin(t)).toFixed(2)}"/>`;
+      }
+      return f(`<circle cx="12" cy="12" r="4"/>${rays}`);
+    }
+    case "cloud": return f(`<path d="M6.5 18H17.5A3.5 3.5 0 0 0 17.5 11A4.75 4.75 0 0 0 8.2 9.4A3.75 3.75 0 0 0 6.5 18Z"/>`);
+    case "moon": return f(`<path d="M19 14.5A7.5 7.5 0 1 1 11.5 4.6Q12 14 19 14.5Z"/>`);
+    case "droplet": return f(`<path d="M12 3.5C12 3.5 6 10.5 6 14.5A6 6 0 0 0 18 14.5C18 10.5 12 3.5 12 3.5Z"/>`);
+    case "flame": return f(`<path d="M12 3.5C16 7.5 18 11 18 14.5A6 6 0 0 1 6 14.5C6 11 8 8.5 10 7Q9.5 10 11.5 11Q11 7 12 3.5Z"/>`);
+    case "clock": return f(`<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>`);
+    case "bolt": return f(`<polygon points="13 3 5 14 12 14 11 21 19 10 12 10"/>`);
+    case "sparkle": return f(`<path d="M12 3Q13 11 21 12Q13 13 12 21Q11 13 3 12Q11 11 12 3Z"/>`);
+    case "refresh": return f(`<path d="M17.4 16.5A7 7 0 1 1 18.4 9.2"/><polyline points="19.5 4 19 8.5 14.5 8"/>`);
+    case "play": return f(`<polygon points="8 5 19 12 8 19" fill="${color}" stroke="none"/>`);
+    case "pause": return f(`<rect x="6.5" y="5" width="4" height="14" rx="1" fill="${color}" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="${color}" stroke="none"/>`);
+    case "prev": return f(`<polygon points="18 6 9 12 18 18" fill="${color}" stroke="none"/><rect x="6" y="6" width="2" height="12" rx="1" fill="${color}" stroke="none"/>`);
+    case "next": return f(`<polygon points="6 6 15 12 6 18" fill="${color}" stroke="none"/><rect x="16" y="6" width="2" height="12" rx="1" fill="${color}" stroke="none"/>`);
+    default: return f(`<circle cx="12" cy="12" r="4" fill="${color}" stroke="none"/>`);
+  }
+}
+
+const MEDIA_TRACKS = [["Midnight City", "M83"], ["Teardrop", "Massive Attack"], ["Windowlicker", "Aphex Twin"]];
+const appState = {
+  catalog: null,
+  tab: "all",
+  query: "",
+  dark: false,
+  counters: { water: 5 },
+  timers: {},
+  mediaIdx: 0,
+  mediaPlaying: true
+};
+
+function currentEnv() {
+  const nowMs = Date.now();
+  const [mTitle, mArtist] = MEDIA_TRACKS[appState.mediaIdx % MEDIA_TRACKS.length];
+  const w = appState.counters.water || 0;
+  return {
+    nowMs, batteryPct: 84, batteryCharging: false, batteryFull: false, batteryTempC: 28.0, batteryVolts: 4.18,
+    batteryHistory: [96, 94, 93, 91, 90, 88, 87, 86, 85, 84],
+    ramUsedGb: 4.6, ramTotalGb: 8.0, ramPct: 58, ramHistory: [46, 49, 47, 53, 51, 56, 62, 59, 55, 60, 57, 58],
+    storageFreeGb: 46.8, storageTotalGb: 128, storagePct: 63, uptimeShort: "2d 6h",
+    counters: { ...appState.counters },
+    counterStreaks: { water: w > 0 ? 4 : 3 },
+    counterWeeks: { water: [2, 3, 0, 3, 3, 3, w <= 0 ? 0 : w === 1 ? 1 : w <= 3 ? 2 : 3] },
+    timers: appState.timers,
+    mediaTitle: mTitle, mediaArtist: mArtist, mediaPlaying: appState.mediaPlaying,
+    nextEventTitle: "Design Review", nextEventBeginMs: nowMs + 25 * 60000
+  };
+}
+
+function evalToken(expr, d, env, params) {
+  if (expr.startsWith("param.")) {
+    const key = expr.slice(6);
+    const raw = String(params[key] ?? params[sanitizeCardId(key)] ?? "");
+    return raw.includes("{") && !raw.includes("{param.") ? resolveTokens(raw, env, {}) : raw;
+  }
+  const year = d.getFullYear(), dayOfYear = getDayOfYear(d), daysInYear = getDaysInYear(year);
+  const monthIdx = d.getMonth(), dayOfMonth = d.getDate(), daysInMonth = getDaysInMonth(year, monthIdx);
+  const hour24 = d.getHours(), minute = d.getMinutes(), dayFrac = (hour24 * 60 + minute) / 1440;
+  const exactYearPct = Math.max(0, Math.min(100, ((dayOfYear - 1 + dayFrac) / daysInYear) * 100));
+  const use24h = String(params.use24h ?? "true").toLowerCase() !== "false";
+  const useF = String(params.fahrenheit ?? "false").toLowerCase() === "true";
+
+  switch (expr) {
+    case "date.year": return String(year);
+    case "date.quarter": return String(Math.floor(monthIdx / 3) + 1);
+    case "date.month": return String(monthIdx + 1);
+    case "date.month_short": return MONTH_SHORTS[monthIdx];
+    case "date.month_name": return MONTH_FULL_NAMES[monthIdx];
+    case "date.day": return String(dayOfMonth);
+    case "date.weekday_short": return WEEKDAY_SHORTS[d.getDay()];
+    case "date.weekday": return WEEKDAY_NAMES[d.getDay()];
+    case "date.week": return String(getWeekOfYear(d));
+    case "date.weeks_in_year": return "52";
+    case "time.hour24": return String(hour24);
+    case "time.minute": return String(minute);
+    case "time.24h": return format24h(hour24, minute);
+    case "time.greeting": return hour24 >= 5 && hour24 <= 11 ? "Good morning" : hour24 <= 16 ? "Good afternoon" : hour24 <= 21 ? "Good evening" : "Good night";
+    case "year.day": return String(dayOfYear);
+    case "year.days": return String(daysInYear);
+    case "year.days_left": return String(Math.max(0, daysInYear - dayOfYear));
+    case "year.pct": return String(Math.round(exactYearPct));
+    case "year.pct1": return exactYearPct.toFixed(1);
+    case "month.pct": return String(Math.round(((dayOfMonth - 1 + dayFrac) / daysInMonth) * 100));
+    case "day.pct": return String(Math.round(dayFrac * 100));
+    case "battery.pct": return String(env.batteryPct);
+    case "battery.charging_bolt": return env.batteryCharging ? "⚡ " : "";
+    case "battery.state": return "HEALTHY";
+    case "battery.state_label": return "On battery";
+    case "battery.tone": return "accent";
+    case "battery.temp": return useF ? `${(env.batteryTempC * 9 / 5 + 32).toFixed(1)}°F` : `${env.batteryTempC.toFixed(1)}°C`;
+    case "battery.volts": return env.batteryVolts.toFixed(2);
+    case "ram.pct": return String(env.ramPct);
+    case "ram.used_gb": return env.ramUsedGb.toFixed(1);
+    case "ram.total_gb": return env.ramTotalGb.toFixed(1);
+    case "storage.free_gb": return env.storageFreeGb.toFixed(1);
+    case "device.uptime": return env.uptimeShort;
+    case "media.title": return env.mediaTitle;
+    case "media.artist": return env.mediaArtist;
+    case "media.state": return env.mediaPlaying ? "PLAYING" : "PAUSED";
+    case "next_event.title": return env.nextEventTitle;
+    case "next_event.in": return "in 25m";
+  }
+  if (expr.startsWith("tz.")) {
+    const rest = expr.slice(3), dot = rest.lastIndexOf(".");
+    const rawZ = rest.slice(0, dot), field = rest.slice(dot + 1);
+    const spec = rawZ.startsWith("@") ? (params[rawZ.slice(1)] || "") : rawZ;
+    const preset = TZ_BY_CODE[spec.toUpperCase()] || TZ_BY_ID[spec];
+    const tzId = preset?.tzId || spec || "UTC";
+    let h = d.getUTCHours(), m = d.getUTCMinutes();
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", { timeZone: tzId, hour12: false, hour: "2-digit", minute: "2-digit" }).formatToParts(d);
+      const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      h = parseInt(map.hour, 10) % 24; m = parseInt(map.minute, 10);
+    } catch {}
+    if (field === "code") return preset?.code || tzId.split("/").pop().slice(0, 3).toUpperCase();
+    if (field === "symbol") return h >= 6 && h <= 18 ? "sun" : "moon";
+    return use24h ? format24h(h, m) : format12h(h, m);
+  }
+  if (expr.startsWith("countdown.")) {
+    const rest = expr.slice(10), dot = rest.lastIndexOf(".");
+    const rawD = rest.slice(0, dot), field = rest.slice(dot + 1);
+    const ds = rawD.startsWith("@") ? (params[rawD.slice(1)] || "") : rawD;
+    const [y, mo, da] = ds.split("-").map(Number);
+    const target = new Date(y || 2027, (mo || 1) - 1, da || 1);
+    const days = Math.max(0, Math.ceil(Math.max(0, target.getTime() - env.nowMs) / 86400000));
+    if (field === "days") return String(days);
+    if (field === "pct") return String(Math.max(0, Math.min(100, 100 - Math.floor((days * 100) / daysInYear))));
+    if (field === "date") return `${MONTH_NAMES[target.getMonth()]} ${target.getDate()}, ${target.getFullYear()}`;
+  }
+  if (expr.startsWith("counter.")) {
+    const rest = expr.slice(8), dot = rest.lastIndexOf(".");
+    const key = sanitizeCardId(rest.slice(0, dot)), field = rest.slice(dot + 1);
+    const val = env.counters[key] || 0;
+    if (field === "value") return String(val);
+    if (field === "streak") return String(env.counterStreaks?.[key] || 0);
+    if (field.startsWith("pct:")) {
+      const sp = field.slice(4);
+      const g = parseInt(sp.startsWith("@") ? params[sp.slice(1)] : sp, 10) || 1;
+      return String(Math.max(0, Math.min(100, Math.round((val * 100) / g))));
+    }
+  }
+  if (expr.startsWith("timer.")) {
+    const rest = expr.slice(6), dot = rest.lastIndexOf(".");
+    const key = sanitizeCardId(rest.slice(0, dot)), field = rest.slice(dot + 1);
+    const t = env.timers?.[key];
+    const active = Boolean(t && t.running && t.targetMs > env.nowMs);
+    const remMs = active ? Math.max(0, t.targetMs - env.nowMs) : (t && !t.running && t.remainingMs > 0 ? t.remainingMs : 0);
+    if (field === "target_ms") return active ? String(t.targetMs) : "0";
+    if (field === "state") return active ? "RUNNING" : (remMs > 0 ? "PAUSED" : "IDLE");
+    if (field === "remaining") {
+      if (remMs <= 0) return "25:00";
+      const s = Math.ceil(remMs / 1000);
+      return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+    }
+  }
+  return "";
+}
+
+function resolveTokens(input, env, params) {
+  const s = String(input ?? "");
+  if (!s.includes("{")) return s;
+  const d = new Date(env.nowMs);
+  return s.replace(/\{([^{}]{1,64})\}/g, (_, ex) => evalToken(ex.trim(), d, env, params));
+}
+
+function evaluateCard(card, env) {
+  const params = {};
+  for (const [k, def] of Object.entries(card.params || {})) params[sanitizeCardId(k)] = String(def?.default ?? "");
+  const d = new Date(env.nowMs);
+  const blocks = [];
+  for (const src of (card.blocks || []).slice(0, 6)) {
+    if (src.when) {
+      const ev = resolveTokens(src.when, env, params).trim().toLowerCase();
+      if (!ev || ev === "false" || ev === "0") continue;
+    }
+    if (src.type === "hero") {
+      const pRaw = src.progress != null && String(src.progress) !== "" ? parseInt(resolveTokens(src.progress, env, params), 10) : NaN;
+      blocks.push({
+        type: "hero",
+        label: resolveTokens(src.label || "", env, params),
+        value: resolveTokens(src.value || "", env, params),
+        detail: resolveTokens(src.detail || "", env, params),
+        badge: resolveTokens(src.badge || "", env, params),
+        tone: resolveTokens(src.tone || "neutral", env, params),
+        symbol: sanitizeSymbol(resolveTokens(src.symbol || "", env, params)),
+        progress: Number.isFinite(pRaw) ? Math.max(0, Math.min(100, pRaw)) : null,
+        chronometerTargetMs: parseInt(resolveTokens(src.chronometerTargetMs || "", env, params), 10) || 0
+      });
+    } else if (src.type === "ring") {
+      const v = Math.max(0, Math.min(100, parseInt(resolveTokens(src.value || "0", env, params), 10) || 0));
+      blocks.push({
+        type: "ring", value: v,
+        label: resolveTokens(src.label || "", env, params),
+        text: resolveTokens(src.text || "", env, params) || `${v}%`,
+        subtext: resolveTokens(src.subtext || "", env, params),
+        tone: resolveTokens(src.tone || "accent", env, params)
+      });
+    } else if (src.type === "clock") {
+      blocks.push({
+        type: "clock",
+        hour: parseInt(resolveTokens(src.hour || "0", env, params), 10) || 0,
+        minute: parseInt(resolveTokens(src.minute || "0", env, params), 10) || 0,
+        label: resolveTokens(src.label || "", env, params),
+        day: parseInt(resolveTokens(src.day || "0", env, params), 10) || 0,
+        showDate: resolveTokens(src.showDate ?? "true", env, params).toLowerCase() !== "false"
+      });
+    } else if (src.type === "columns") {
+      blocks.push({
+        type: "columns",
+        items: (src.items || []).slice(0, 4).map(c => ({
+          label: resolveTokens(c.label || "", env, params),
+          value: resolveTokens(c.value || "", env, params),
+          symbol: sanitizeSymbol(resolveTokens(c.symbol || "", env, params))
+        }))
+      });
+    } else if (src.type === "dots") {
+      let values = [];
+      if (src.source === "year.months") {
+        const mIdx = d.getMonth();
+        for (let m = 0; m < 12; m++) values.push(m < mIdx ? 3 : m === mIdx ? 2 : 0);
+      } else if (src.source === "week.days") {
+        const di = (d.getDay() + 6) % 7;
+        for (let i = 0; i < 7; i++) values.push(i < di ? 3 : i === di ? 2 : 0);
+      } else if (src.source?.startsWith("counter.") && src.source.endsWith(".week")) {
+        values = env.counterWeeks?.[sanitizeCardId(src.source.slice(8, -5))] || [0,0,0,0,0,0,0];
+      } else if (Array.isArray(src.values)) {
+        values = src.values.slice(0, 14);
+      }
+      blocks.push({ type: "dots", values, labels: src.labels || [] });
+    } else if (src.type === "sparkline") {
+      const values = src.source === "ram.history" ? env.ramHistory : src.source === "battery.history" ? env.batteryHistory : (src.values || []);
+      blocks.push({
+        type: "sparkline", values,
+        bars: resolveTokens(src.style || "bars", env, params).toLowerCase() === "bars",
+        minLabel: resolveTokens(src.minLabel || "", env, params),
+        maxLabel: resolveTokens(src.maxLabel || "", env, params)
+      });
+    } else if (src.type === "rows") {
+      blocks.push({
+        type: "rows",
+        items: (src.items || []).slice(0, 6).map(r => ({
+          title: resolveTokens(r.title || "", env, params),
+          subtitle: resolveTokens(r.subtitle || "", env, params),
+          value: resolveTokens(r.value || "", env, params),
+          symbol: sanitizeSymbol(resolveTokens(r.symbol || "", env, params))
+        }))
+      });
+    } else if (src.type === "chips") {
+      blocks.push({
+        type: "chips",
+        items: (src.items || []).slice(0, 3).map(ch => ({
+          label: resolveTokens(ch.label || "", env, params),
+          symbol: sanitizeSymbol(resolveTokens(ch.symbol || "", env, params)),
+          actionId: resolveTokens(ch.actionId || "", env, params)
+        }))
+      });
+    }
+  }
+  const colors = card.colors ? {
+    bg: sanitizeHexColor(resolveTokens(card.colors.bg || "", env, params)),
+    text: sanitizeHexColor(resolveTokens(card.colors.text || "", env, params)),
+    accent: sanitizeHexColor(resolveTokens(card.colors.accent || "", env, params))
+  } : null;
+  return { blocks, colors };
+}
+
+function getPalette() {
+  return appState.dark ? {
+    surfaceContainer: "#33332F", surfaceHigh: "#3E3E3A", outlineVariant: "#4A4945",
+    onSurface: "#E9E7E2", onSurfaceVariant: "#A9A69F",
+    primary: "#E8721C", signalInk: "#E8721C", on: "#7DB862", error: "#F2B8B5", onError: "#601410",
+    secondaryContainer: "#3E3E3A", onSecondaryContainer: "#E9E7E2"
+  } : {
+    surfaceContainer: "#DEDBD5", surfaceHigh: "#D1CEC7", outlineVariant: "#C9C6BF",
+    onSurface: "#2A2A28", onSurfaceVariant: "#595752",
+    primary: "#B85410", signalInk: "#B85410", on: "#4E8F3A", error: "#B3261E", onError: "#FFFFFF",
+    secondaryContainer: "#D1CEC7", onSecondaryContainer: "#2A2A28"
+  };
+}
+
+function runCardAction(actionId) {
+  if (!actionId) return;
+  if (actionId.startsWith("counter:")) {
+    const [, rawKey, op] = actionId.split(":");
+    const key = sanitizeCardId(rawKey);
+    const cur = appState.counters[key] || 0;
+    appState.counters[key] = op === "reset" ? 0 : Math.max(0, cur + (parseInt(op, 10) || 1));
+    renderGallery();
+  } else if (actionId.startsWith("timer:")) {
+    const [, rawKey, op, minsRaw] = actionId.split(":");
+    const key = sanitizeCardId(rawKey);
+    const mins = Math.max(1, parseInt(minsRaw, 10) || 25);
+    const cur = appState.timers[key], now = Date.now();
+    if (op === "reset") delete appState.timers[key];
+    else if (cur && cur.running && cur.targetMs > now) appState.timers[key] = { running: false, targetMs: 0, remainingMs: cur.targetMs - now };
+    else {
+      const rem = (cur && !cur.running && cur.remainingMs > 0) ? cur.remainingMs : mins * 60000;
+      appState.timers[key] = { running: true, targetMs: now + rem, remainingMs: rem };
+    }
+    renderGallery();
+  } else if (actionId === "media:toggle") { appState.mediaPlaying = !appState.mediaPlaying; renderGallery(); }
+  else if (actionId === "media:next") { appState.mediaIdx = (appState.mediaIdx + 1) % MEDIA_TRACKS.length; appState.mediaPlaying = true; renderGallery(); }
+  else if (actionId === "media:prev") { appState.mediaIdx = (appState.mediaIdx - 1 + MEDIA_TRACKS.length) % MEDIA_TRACKS.length; appState.mediaPlaying = true; renderGallery(); }
+}
+
+function renderCardNode(card, payload) {
+  const pal = getPalette(), c = payload.colors;
+  const [w, h] = String(card.size || "5x2").split("x").map(n => parseInt(n, 10) || 2);
+  const compact = h <= 1, snug = !compact && h <= 2;
+  const customBg = c?.bg || null;
+  const primary = c?.text || (customBg ? inkOn(customBg) : pal.onSurface);
+  const hasCustom = Boolean(c?.text || customBg);
+  const ink = {
+    primaryText: primary,
+    secondaryText: hasCustom ? hexToRgba(primary, 0.72) : pal.onSurfaceVariant,
+    track: hasCustom ? hexToRgba(primary, 0.16) : pal.surfaceHigh,
+    accent: c?.accent || (hasCustom ? primary : pal.primary),
+    signal: c?.accent || pal.signalInk
+  };
+  const singleVisual = payload.blocks.length === 1 && (payload.blocks[0].type === "ring" || payload.blocks[0].type === "clock");
+  const cardW = Math.min(352, Math.max(156, w * 72));
+  const cardH = singleVisual ? 168 : Math.max(80, h * 80);
+
+  const box = document.createElement("div");
+  box.className = "vc-card";
+  box.style.width = `min(100%, ${cardW}px)`;
+  if (singleVisual) box.style.height = `${cardH}px`; else box.style.minHeight = `${cardH}px`;
+  box.style.padding = singleVisual ? "8px" : `${(compact || snug) ? 9 : 14}px ${compact ? 14 : 16}px`;
+  if (customBg) {
+    box.style.background = customBg;
+    box.style.border = `1px solid ${inkOn(customBg) === "#15171A" ? "rgba(0,0,0,0.14)" : "rgba(255,255,255,0.18)"}`;
+  } else {
+    box.style.background = pal.surfaceContainer;
+    box.style.border = `1px solid ${hexToRgba(pal.outlineVariant, 0.45)}`;
+  }
+
+  const body = document.createElement("div");
+  body.className = "vc-body" + (singleVisual ? " single-visual" : "");
+  const toneBgFg = t => t === "ok" ? [pal.on, inkOn(pal.on)] : t === "warn" ? [pal.error, pal.onError] : t === "accent" ? [ink.signal, inkOn(ink.signal)] : [ink.track, ink.secondaryText];
+  const toneStroke = t => t === "ok" ? pal.on : t === "warn" ? pal.error : t === "accent" ? ink.signal : ink.primaryText;
+
+  payload.blocks.forEach((b, idx) => {
+    const gap = idx === 0 ? 0 : ((compact || snug) ? 6 : 10);
+    let el = null;
+    if (b.type === "hero") {
+      el = document.createElement("div");
+      const dense = compact || snug;
+      if (b.label) { const l = document.createElement("div"); l.className = "vc-hero-label"; l.style.color = ink.secondaryText; l.textContent = b.label; el.append(l); }
+      const row = document.createElement("div"); row.className = "vc-hero-row";
+      const val = document.createElement("div"); val.className = "vc-hero-val"; val.style.fontSize = dense ? "28px" : "38px"; val.style.color = ink.primaryText;
+      if (b.chronometerTargetMs > 0) {
+        const s = Math.max(0, Math.ceil((b.chronometerTargetMs - Date.now()) / 1000));
+        val.textContent = `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+      } else val.textContent = b.value;
+      row.append(val);
+      if (b.symbol) { const ic = document.createElement("span"); ic.style.marginLeft = "10px"; ic.style.display = "inline-flex"; ic.innerHTML = symbolSvg(b.symbol, ink.accent, dense ? 24 : 30); row.append(ic); }
+      if (b.badge) { const [bg, fg] = toneBgFg(b.tone); const bgEl = document.createElement("span"); bgEl.className = "vc-hero-badge"; bgEl.style.background = bg; bgEl.style.color = fg; bgEl.textContent = b.badge; row.append(bgEl); }
+      el.append(row);
+      if (b.detail) { const dEl = document.createElement("div"); dEl.className = "vc-hero-detail"; dEl.style.color = ink.secondaryText; dEl.textContent = b.detail; el.append(dEl); }
+      if (b.progress !== null) {
+        const p = document.createElement("div"); p.className = "vc-prog"; p.style.background = ink.track;
+        const f = document.createElement("div"); f.className = "vc-prog-fill"; f.style.width = `${b.progress}%`; f.style.background = ink.accent;
+        p.append(f); el.append(p);
+      }
+    } else if (b.type === "ring") {
+      el = document.createElement("div"); el.className = "vc-canvas-wrap";
+      const cv = document.createElement("canvas"); cv.dataset.kind = "ring"; cv._data = { b, arcColor: toneStroke(b.tone), ink }; el.append(cv);
+    } else if (b.type === "clock") {
+      el = document.createElement("div"); el.className = "vc-canvas-wrap";
+      const cv = document.createElement("canvas"); cv.dataset.kind = "clock"; cv._data = { b, ink }; el.append(cv);
+    } else if (b.type === "columns") {
+      el = document.createElement("div"); el.className = "vc-cols";
+      for (const col of b.items) {
+        const cell = document.createElement("div"); cell.className = "vc-col-item";
+        if (col.label) { const l = document.createElement("div"); l.className = "vc-col-lbl"; l.style.color = ink.secondaryText; l.textContent = col.label; cell.append(l); }
+        if (col.symbol) { const ic = document.createElement("span"); ic.style.margin = "4px 0"; ic.style.display = "inline-flex"; ic.innerHTML = symbolSvg(col.symbol, ink.accent, 16); cell.append(ic); }
+        if (col.value) { const v = document.createElement("div"); v.className = "vc-col-val"; v.style.fontSize = "13px"; v.style.color = ink.primaryText; v.textContent = col.value; cell.append(v); }
+        el.append(cell);
+      }
+    } else if (b.type === "dots") {
+      el = document.createElement("div"); el.className = "vc-dots";
+      b.values.forEach((lvl, i) => {
+        const dCol = lvl <= 0 ? ink.track : lvl === 1 ? hexToRgba(ink.signal, .47) : lvl === 2 ? hexToRgba(ink.signal, .73) : ink.signal;
+        const it = document.createElement("div"); it.className = "vc-dot-item";
+        const dot = document.createElement("div"); dot.style.width = dot.style.height = "11px"; dot.style.borderRadius = "50%"; dot.style.background = dCol; it.append(dot);
+        if (b.labels[i]) { const lbl = document.createElement("div"); lbl.className = "vc-dot-lbl"; lbl.style.color = ink.secondaryText; lbl.textContent = b.labels[i]; it.append(lbl); }
+        el.append(it);
+      });
+    } else if (b.type === "sparkline") {
+      el = document.createElement("div");
+      const cv = document.createElement("canvas"); cv.style.width = "100%"; cv.style.height = "28px"; cv.style.display = "block";
+      cv.dataset.kind = "sparkline"; cv._data = { values: b.values, bars: b.bars, strokeColor: ink.accent, dotColor: ink.signal, height: 28 };
+      el.append(cv);
+    } else if (b.type === "chips") {
+      el = document.createElement("div"); el.className = "vc-chips";
+      const chipBg = hasCustom ? hexToRgba(primary, 0.14) : pal.secondaryContainer;
+      const chipFg = hasCustom ? primary : pal.onSecondaryContainer;
+      for (const ch of b.items) {
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "vc-chip";
+        btn.style.background = chipBg; btn.style.color = chipFg;
+        btn.innerHTML = ch.symbol ? symbolSvg(ch.symbol, chipFg, 15) + `<span>${esc(ch.label)}</span>` : esc(ch.label);
+        btn.addEventListener("click", () => runCardAction(ch.actionId));
+        el.append(btn);
+      }
+    }
+    if (el) { if (singleVisual) el.style.flex = "1"; else if (gap) el.style.marginTop = `${gap}px`; body.append(el); }
+  });
+  box.append(body);
+  return box;
+}
+
+function drawAllCanvases(root) {
+  const dpr = window.devicePixelRatio || 1;
+  root.querySelectorAll("canvas[data-kind]").forEach(c => {
+    const kind = c.dataset.kind;
+    if (kind === "ring") {
+      const { b, arcColor, ink } = c._data, side = 144;
+      c.style.width = c.style.height = `${side}px`; c.width = c.height = Math.round(side * dpr);
+      const ctx = c.getContext("2d"); ctx.scale(dpr, dpr);
+      const cx = side * .5, cy = side * .5, stroke = 9, r = side * .44 - stroke * .5;
+      ctx.lineWidth = stroke; ctx.strokeStyle = ink.track; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      const sweep = (b.value / 100) * Math.PI * 2;
+      if (sweep > 0) { ctx.strokeStyle = arcColor; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + sweep); ctx.stroke(); }
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      if (b.label) { ctx.font = "500 10px Roboto, sans-serif"; ctx.fillStyle = ink.secondaryText; ctx.fillText(b.label.toUpperCase(), cx, cy - r * .37); }
+      ctx.font = "300 32px Roboto, sans-serif"; ctx.fillStyle = ink.primaryText; ctx.fillText(b.text, cx, cy + r * .03);
+      if (b.subtext) { ctx.font = "500 10.5px Roboto, sans-serif"; ctx.fillStyle = ink.secondaryText; ctx.fillText(b.subtext, cx, cy + r * .5); }
+    } else if (kind === "clock") {
+      const { b, ink } = c._data, side = 146;
+      c.style.width = c.style.height = `${side}px`; c.width = c.height = Math.round(side * dpr);
+      const ctx = c.getContext("2d"); ctx.scale(dpr, dpr);
+      const cx = side * .5, cy = side * .5, r = side * .45;
+      ctx.strokeStyle = ink.track; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineCap = "round";
+      for (let i = 0; i < 60; i++) {
+        const major = i % 5 === 0, rad = (i * 6 - 90) * Math.PI / 180, r1 = major ? r * .81 : r * .89;
+        ctx.strokeStyle = major ? ink.primaryText : ink.secondaryText; ctx.globalAlpha = major ? .9 : .45;
+        ctx.lineWidth = major ? 2.1 : 1; ctx.beginPath(); ctx.moveTo(cx + Math.cos(rad) * r1, cy + Math.sin(rad) * r1); ctx.lineTo(cx + Math.cos(rad) * r * .94, cy + Math.sin(rad) * r * .94); ctx.stroke();
+      }
+      ctx.globalAlpha = 1; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      if (b.label) { ctx.font = "500 9px Roboto, sans-serif"; ctx.fillStyle = ink.secondaryText; ctx.fillText(b.label.toUpperCase(), cx, cy - r * .36); }
+      if (b.showDate && b.day > 0) {
+        const bw = r * .34, bh = r * .25, bx = cx + r * .46;
+        ctx.fillStyle = ink.track; ctx.beginPath(); ctx.roundRect(bx - bw * .5, cy - bh * .5, bw, bh, 4); ctx.fill();
+        ctx.font = "700 10px Roboto, sans-serif"; ctx.fillStyle = ink.primaryText; ctx.fillText(String(b.day), bx, cy + .5);
+      }
+      const hRad = (((b.hour % 12) * 30 + b.minute * .5) - 90) * Math.PI / 180;
+      const mRad = ((b.minute * 6) - 90) * Math.PI / 180;
+      ctx.strokeStyle = ink.primaryText; ctx.lineWidth = 4.2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(hRad) * r * .54, cy + Math.sin(hRad) * r * .54); ctx.stroke();
+      ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(mRad) * r * .76, cy + Math.sin(mRad) * r * .76); ctx.stroke();
+      ctx.fillStyle = ink.signal; ctx.beginPath(); ctx.arc(cx, cy, 4.8, 0, Math.PI * 2); ctx.fill();
+    } else if (kind === "sparkline") {
+      const { values, bars, strokeColor, dotColor, height } = c._data;
+      const width = Math.max(120, c.parentElement?.clientWidth || 260);
+      c.width = Math.round(width * dpr); c.height = Math.round(height * dpr);
+      const ctx = c.getContext("2d"); ctx.scale(dpr, dpr);
+      const min = Math.min(...values), max = Math.max(...values), span = max - min > 1e-4 ? max - min : 1;
+      const pad = 4, w = width - pad * 2, h = height - pad * 2;
+      if (bars) {
+        const slot = w / values.length, bw = Math.max(2, slot * .62);
+        values.forEach((v, i) => {
+          const frac = (v - min) / span, bh = Math.max(3, frac * h);
+          ctx.fillStyle = i === values.length - 1 ? dotColor : strokeColor;
+          ctx.globalAlpha = i === values.length - 1 ? 1 : .7;
+          ctx.beginPath(); ctx.roundRect(pad + i * slot + (slot - bw) * .5, pad + h - bh, bw, bh, 2); ctx.fill();
+        });
+      }
+    }
+  });
+}
+
+/* ============================================================================
+ * 2. Gallery UI
+ * ==========================================================================*/
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("on"), 2200);
+}
+
+async function copyText(text, label) {
+  try { await navigator.clipboard.writeText(text); toast(label); }
+  catch { toast("Copy failed — check clipboard permissions"); }
+}
+
+function downloadJson(slug, obj) {
+  const blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `${slug}.vulcan-card.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function matchesQuery(item, q) {
+  if (!q) return true;
+  const hay = [item.name, item.description, item.author, item.slug, item.packageId || "", ...(item.tags || [])].join(" ").toLowerCase();
+  return hay.includes(q);
+}
+
+function renderGallery() {
+  if (!appState.catalog) return;
+  const q = appState.query.trim().toLowerCase();
+  const env = currentEnv();
+
+  const cards = appState.catalog.cards.filter(c => matchesQuery(c, q));
+  const exts = appState.catalog.extensions.filter(e => matchesQuery(e, q));
+
+  const showCards = appState.tab !== "extensions" && cards.length > 0;
+  const showExts = appState.tab !== "cards" && exts.length > 0;
+
+  const cardsSec = document.getElementById("cardsSection");
+  const extsSec = document.getElementById("extsSection");
+  const empty = document.getElementById("emptyState");
+  cardsSec.hidden = !showCards;
+  extsSec.hidden = !showExts;
+  empty.hidden = showCards || showExts;
+
+  const cardsGrid = document.getElementById("cardsGrid");
+  cardsGrid.innerHTML = "";
+  if (showCards) {
+    for (const item of cards) {
+      const tile = document.createElement("article");
+      tile.className = "item-tile";
+
+      const mat = document.createElement("div");
+      mat.className = "preview-mat" + (appState.dark ? " dark-mat" : "");
+      const sizePill = document.createElement("span");
+      sizePill.className = "size-pill";
+      sizePill.textContent = item.size.replace("x", "×");
+      const holder = document.createElement("div");
+      holder.className = "card-holder";
+      holder.append(renderCardNode(item.card, evaluateCard(item.card, env)));
+      mat.append(sizePill, holder);
+
+      const body = document.createElement("div");
+      body.className = "tile-body";
+      const authorHtml = item.authorUrl
+        ? `<a href="${esc(item.authorUrl)}" target="_blank" rel="noopener">@${esc(item.author)}</a>`
+        : `@${esc(item.author)}`;
+      body.innerHTML = `
+        <div class="tile-top">
+          <h3 class="tile-title">${esc(item.name)}</h3>
+          ${item.official ? `<span class="badge official">Official</span>` : ""}
+          <span class="tile-meta">${authorHtml} · ${item.bytes} B</span>
+        </div>
+        <p class="tile-desc">${esc(item.description)}</p>
+        <div class="tags">${item.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      `;
+
+      const actions = document.createElement("div");
+      actions.className = "tile-actions";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.className = "btn sm primary"; copyBtn.textContent = "Copy link";
+      copyBtn.title = "Copy #c= link for Vulcan Launcher (Settings → Cards → Paste URL)";
+      copyBtn.addEventListener("click", () => copyText(item.shareLink, `Copied link for ${item.name}`));
+
+      const editLink = document.createElement("a");
+      editLink.className = "btn sm outline"; editLink.href = item.editorLink; editLink.target = "_blank"; editLink.rel = "noopener";
+      editLink.textContent = "Open in Card Maker";
+
+      const dlBtn = document.createElement("button");
+      dlBtn.className = "btn sm ghost"; dlBtn.textContent = "JSON";
+      dlBtn.addEventListener("click", () => {
+        const dlg = document.getElementById("jsonDlg");
+        document.getElementById("jsonDlgTitle").textContent = `${item.name} — vulcan-card-1`;
+        const pretty = JSON.stringify(item.card, null, 2);
+        document.getElementById("jsonDlgPre").textContent = pretty;
+        document.getElementById("jsonDlgCopy").onclick = () => copyText(pretty, "Card JSON copied");
+        dlg.showModal();
+      });
+
+      actions.append(copyBtn, editLink, dlBtn);
+      body.append(actions);
+      tile.append(mat, body);
+      cardsGrid.append(tile);
+    }
+    requestAnimationFrame(() => drawAllCanvases(cardsGrid));
+  }
+
+  const extsGrid = document.getElementById("extsGrid");
+  extsGrid.innerHTML = "";
+  if (showExts) {
+    for (const ext of exts) {
+      const tile = document.createElement("article");
+      tile.className = "ext-tile";
+      const permBadge = ext.permissions.length === 0
+        ? `<span class="badge ok">Zero permissions · Offline</span>`
+        : `<span class="badge warn">Permissions: ${esc(ext.permissions.join(", "))}</span>`;
+      const caps = ext.capabilities.map(c => c === "search" && ext.searchPrefix ? `search (${ext.searchPrefix}:)` : c).join(" · ");
+      const cardsHtml = (ext.cards || []).length
+        ? `<div class="ext-cards-list">${ext.cards.map(c => `<span class="ext-card-chip">${esc(c.label)} <span>${esc(c.size.replace("x", "×"))}</span></span>`).join("")}</div>`
+        : "";
+      tile.innerHTML = `
+        <div class="tile-top">
+          <h3 class="tile-title">${esc(ext.name)}</h3>
+          ${ext.official ? `<span class="badge official">Official</span>` : ""}
+          <span class="tile-meta">v${esc(ext.version)}</span>
+        </div>
+        <div class="ext-pkg">${esc(ext.packageId)}</div>
+        <div>${permBadge} <span class="badge">${esc(caps)}</span></div>
+        <p class="tile-desc">${esc(ext.description)}</p>
+        ${cardsHtml}
+        <div class="tile-actions">
+          <a class="btn sm primary" href="${esc(ext.downloadUrl)}" target="_blank" rel="noopener">Download APK</a>
+          <a class="btn sm outline" href="${esc(ext.sourceUrl)}" target="_blank" rel="noopener">Source code</a>
+          ${ext.sha256 ? `<button class="btn sm ghost" data-sha="${esc(ext.sha256)}">SHA-256</button>` : ""}
+        </div>
+      `;
+      const shaBtn = tile.querySelector("[data-sha]");
+      if (shaBtn) shaBtn.addEventListener("click", () => copyText(ext.sha256, "Copied SHA-256 checksum"));
+      extsGrid.append(tile);
+    }
+  }
+}
+
+async function init() {
+  document.getElementById("tabSeg").addEventListener("click", e => {
+    const b = e.target.closest("button[data-tab]");
+    if (!b) return;
+    appState.tab = b.dataset.tab;
+    document.querySelectorAll("#tabSeg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    renderGallery();
+  });
+  document.getElementById("themeSeg").addEventListener("click", e => {
+    const b = e.target.closest("button[data-dark]");
+    if (!b) return;
+    appState.dark = b.dataset.dark === "true";
+    document.querySelectorAll("#themeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    renderGallery();
+  });
+  document.getElementById("searchInput").addEventListener("input", e => {
+    appState.query = e.target.value;
+    renderGallery();
+  });
+  document.getElementById("jsonDlgClose").addEventListener("click", () => document.getElementById("jsonDlg").close());
+
+  try {
+    const res = await fetch("./catalog.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    appState.catalog = await res.json();
+    document.getElementById("tabCards").textContent = `Cards (${appState.catalog.counts.cards})`;
+    document.getElementById("tabExts").textContent = `Extensions (${appState.catalog.counts.extensions})`;
+    renderGallery();
+  } catch (err) {
+    document.getElementById("cardsSection").hidden = true;
+    document.getElementById("extsSection").hidden = true;
+    const empty = document.getElementById("emptyState");
+    empty.hidden = false;
+    empty.textContent = `Could not load catalog.json (${err.message}). Run "node scripts/build-site.mjs" first.`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>

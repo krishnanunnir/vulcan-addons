@@ -1,0 +1,30 @@
+{
+  "slug": "braun-clock",
+  "name": "Braun Analog Clock",
+  "description": "Dieter Rams inspired minimal analog watch dial with customizable label and date window.",
+  "author": "krishnanunnir",
+  "authorUrl": "https://github.com/krishnanunnir",
+  "official": true,
+  "tags": ["clock", "minimal", "analog"],
+  "card": {
+    "v": 1,
+    "id": "analog-clock",
+    "name": "Braun Clock",
+    "size": "2x2",
+    "refresh": "minute",
+    "params": {
+      "brand": { "type": "text", "label": "Dial label", "default": "VULCAN" },
+      "showDate": { "type": "toggle", "label": "Show date window", "default": true }
+    },
+    "blocks": [
+      {
+        "type": "clock",
+        "hour": "{time.hour24}",
+        "minute": "{time.minute}",
+        "label": "{param.brand}",
+        "day": "{date.day}",
+        "showDate": "{param.showDate}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,761 @@
+{
+  "version": 1,
+  "counts": {
+    "cards": 9,
+    "extensions": 4
+  },
+  "cards": [
+    {
+      "slug": "battery-ring",
+      "name": "Battery Ring",
+      "description": "Compact 2×2 circular gauge showing battery percentage, charging bolt, and temperature.",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "tags": [
+        "battery",
+        "telemetry",
+        "compact"
+      ],
+      "size": "2x2",
+      "bytes": 400,
+      "shareLink": "https://vulcanlauncher.dev/design/#c=eyJ2IjoxLCJpZCI6ImJhdHRlcnktcmluZyIsIm5hbWUiOiJCYXR0ZXJ5IFJpbmciLCJzaXplIjoiMngyIiwicmVmcmVzaCI6ImJhdHRlcnkiLCJwYXJhbXMiOnsibGFiZWwiOnsidHlwZSI6InRleHQiLCJsYWJlbCI6IkxhYmVsIiwiZGVmYXVsdCI6IlBPV0VSIn0sImZhaHJlbmhlaXQiOnsidHlwZSI6InRvZ2dsZSIsImxhYmVsIjoiVGVtcGVyYXR1cmUgaW4gwrBGIiwiZGVmYXVsdCI6ZmFsc2V9fSwiYmxvY2tzIjpbeyJ0eXBlIjoicmluZyIsInZhbHVlIjoie2JhdHRlcnkucGN0fSIsImxhYmVsIjoie3BhcmFtLmxhYmVsfSIsInRleHQiOiJ7YmF0dGVyeS5wY3R9JSIsInN1YnRleHQiOiJ7YmF0dGVyeS5jaGFyZ2luZ19ib2x0fXtiYXR0ZXJ5LnRlbXB9IiwidG9uZSI6IntiYXR0ZXJ5LnRvbmV9In1dfQ",
+      "editorLink": "https://vulcanlauncher.dev/cards/#c=eyJ2IjoxLCJpZCI6ImJhdHRlcnktcmluZyIsIm5hbWUiOiJCYXR0ZXJ5IFJpbmciLCJzaXplIjoiMngyIiwicmVmcmVzaCI6ImJhdHRlcnkiLCJwYXJhbXMiOnsibGFiZWwiOnsidHlwZSI6InRleHQiLCJsYWJlbCI6IkxhYmVsIiwiZGVmYXVsdCI6IlBPV0VSIn0sImZhaHJlbmhlaXQiOnsidHlwZSI6InRvZ2dsZSIsImxhYmVsIjoiVGVtcGVyYXR1cmUgaW4gwrBGIiwiZGVmYXVsdCI6ZmFsc2V9fSwiYmxvY2tzIjpbeyJ0eXBlIjoicmluZyIsInZhbHVlIjoie2JhdHRlcnkucGN0fSIsImxhYmVsIjoie3BhcmFtLmxhYmVsfSIsInRleHQiOiJ7YmF0dGVyeS5wY3R9JSIsInN1YnRleHQiOiJ7YmF0dGVyeS5jaGFyZ2luZ19ib2x0fXtiYXR0ZXJ5LnRlbXB9IiwidG9uZSI6IntiYXR0ZXJ5LnRvbmV9In1dfQ",
+      "card": {
+        "v": 1,
+        "id": "battery-ring",
+        "name": "Battery Ring",
+        "size": "2x2",
+        "refresh": "battery",
+        "params": {
+          "label": {
+            "type": "text",
+            "label": "Label",
+            "default": "POWER"
+          },
+          "fahrenheit": {
+            "type": "toggle",
+            "label": "Temperature in °F",
+            "default": false
+          }
+        },
+        "blocks": [
+          {
+            "type": "ring",
+            "value": "{battery.pct}",
+            "label": "{param.label}",
+            "text": "{battery.pct}%",
+            "subtext": "{battery.charging_bolt}{battery.temp}",
+            "tone": "{battery.tone}"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "braun-clock",
+      "name": "Braun Analog Clock",
+      "description": "Dieter Rams inspired minimal analog watch dial with customizable label and date window.",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "tags": [
+        "clock",
+        "minimal",
+        "analog"
+      ],
+      "size": "2x2",
+      "bytes": 375,
+      "shareLink": "https://vulcanlauncher.dev/design/#c=eyJ2IjoxLCJpZCI6ImFuYWxvZy1jbG9jayIsIm5hbWUiOiJCcmF1biBDbG9jayIsInNpemUiOiIyeDIiLCJyZWZyZXNoIjoibWludXRlIiwicGFyYW1zIjp7ImJyYW5kIjp7InR5cGUiOiJ0ZXh0IiwibGFiZWwiOiJEaWFsIGxhYmVsIiwiZGVmYXVsdCI6IlZVTENBTiJ9LCJzaG93RGF0ZSI6eyJ0eXBlIjoidG9nZ2xlIiwibGFiZWwiOiJTaG93IGRhdGUgd2luZG93IiwiZGVmYXVsdCI6dHJ1ZX19LCJibG9ja3MiOlt7InR5cGUiOiJjbG9jayIsImhvdXIiOiJ7dGltZS5ob3VyMjR9IiwibWludXRlIjoie3RpbWUubWludXRlfSIsImxhYmVsIjoie3BhcmFtLmJyYW5kfSIsImRheSI6IntkYXRlLmRheX0iLCJzaG93RGF0ZSI6IntwYXJhbS5zaG93RGF0ZX0ifV19",
+      "editorLink": "https://vulcanlauncher.dev/cards/#c=eyJ2IjoxLCJpZCI6ImFuYWxvZy1jbG9jayIsIm5hbWUiOiJCcmF1biBDbG9jayIsInNpemUiOiIyeDIiLCJyZWZyZXNoIjoibWludXRlIiwicGFyYW1zIjp7ImJyYW5kIjp7InR5cGUiOiJ0ZXh0IiwibGFiZWwiOiJEaWFsIGxhYmVsIiwiZGVmYXVsdCI6IlZVTENBTiJ9LCJzaG93RGF0ZSI6eyJ0eXBlIjoidG9nZ2xlIiwibGFiZWwiOiJTaG93IGRhdGUgd2luZG93IiwiZGVmYXVsdCI6dHJ1ZX19LCJibG9ja3MiOlt7InR5cGUiOiJjbG9jayIsImhvdXIiOiJ7dGltZS5ob3VyMjR9IiwibWludXRlIjoie3RpbWUubWludXRlfSIsImxhYmVsIjoie3BhcmFtLmJyYW5kfSIsImRheSI6IntkYXRlLmRheX0iLCJzaG93RGF0ZSI6IntwYXJhbS5zaG93RGF0ZX0ifV19",
+      "card": {
+        "v": 1,
+        "id": "analog-clock",
+        "name": "Braun Clock",
+        "size": "2x2",
+        "refresh": "minute",
+        "params": {
+          "brand": {
+            "type": "text",
+            "label": "Dial label",
+            "default": "VULCAN"
+          },
+          "showDate": {
+            "type": "toggle",
+            "label": "Show date window",
+            "default": true
+          }
+        },
+        "blocks": [
+          {
+            "type": "clock",
+            "hour": "{time.hour24}",
+            "minute": "{time.minute}",
+            "label": "{param.brand}",
+            "day": "{date.day}",
+            "showDate": "{param.showDate}"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "countdown",
+      "name": "Event Countdown",
+      "description": "Clean days-remaining countdown with configurable target date and progress bar.",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "tags": [
+        "time",
+        "countdown",
+        "minimal"
+      ],
+      "size": "4x2",
+      "bytes": 456,
+      "shareLink": "https://vulcanlauncher.dev/design/#c=eyJ2IjoxLCJpZCI6ImNvdW50ZG93biIsIm5hbWUiOiJDb3VudGRvd24iLCJzaXplIjoiNHgyIiwicmVmcmVzaCI6Im1pbnV0ZSIsInBhcmFtcyI6eyJldmVudCI6eyJ0eXBlIjoidGV4dCIsImxhYmVsIjoiRXZlbnQgbmFtZSIsImRlZmF1bHQiOiJORVcgWUVBUiJ9LCJ0YXJnZXQiOnsidHlwZSI6ImRhdGUiLCJsYWJlbCI6IlRhcmdldCBkYXRlIiwiZGVmYXVsdCI6IjIwMjctMDEtMDEifX0sImJsb2NrcyI6W3sidHlwZSI6Imhlcm8iLCJsYWJlbCI6IntwYXJhbS5ldmVudH0iLCJ2YWx1ZSI6Intjb3VudGRvd24uQHRhcmdldC5kYXlzfWQiLCJkZXRhaWwiOiJVbnRpbCB7Y291bnRkb3duLkB0YXJnZXQuZGF0ZX0iLCJiYWRnZSI6Intjb3VudGRvd24uQHRhcmdldC5wY3R9JSIsInRvbmUiOiJhY2NlbnQiLCJzeW1ib2wiOiJmbGFtZSIsInByb2dyZXNzIjoie2NvdW50ZG93bi5AdGFyZ2V0LnBjdH0ifV19",
+      "editorLink": "https://vulcanlauncher.dev/cards/#c=eyJ2IjoxLCJpZCI6ImNvdW50ZG93biIsIm5hbWUiOiJDb3VudGRvd24iLCJzaXplIjoiNHgyIiwicmVmcmVzaCI6Im1pbnV0ZSIsInBhcmFtcyI6eyJldmVudCI6eyJ0eXBlIjoidGV4dCIsImxhYmVsIjoiRXZlbnQgbmFtZSIsImRlZmF1bHQiOiJORVcgWUVBUiJ9LCJ0YXJnZXQiOnsidHlwZSI6ImRhdGUiLCJsYWJlbCI6IlRhcmdldCBkYXRlIiwiZGVmYXVsdCI6IjIwMjctMDEtMDEifX0sImJsb2NrcyI6W3sidHlwZSI6Imhlcm8iLCJsYWJlbCI6IntwYXJhbS5ldmVudH0iLCJ2YWx1ZSI6Intjb3VudGRvd24uQHRhcmdldC5kYXlzfWQiLCJkZXRhaWwiOiJVbnRpbCB7Y291bnRkb3duLkB0YXJnZXQuZGF0ZX0iLCJiYWRnZSI6Intjb3VudGRvd24uQHRhcmdldC5wY3R9JSIsInRvbmUiOiJhY2NlbnQiLCJzeW1ib2wiOiJmbGFtZSIsInByb2dyZXNzIjoie2NvdW50ZG93bi5AdGFyZ2V0LnBjdH0ifV19",
+      "card": {
+        "v": 1,
+        "id": "countdown",
+        "name": "Countdown",
+        "size": "4x2",
+        "refresh": "minute",
+        "params": {
+          "event": {
+            "type": "text",
+            "label": "Event name",
+            "default": "NEW YEAR"
+          },
+          "target": {
+            "type": "date",
+            "label": "Target date",
+            "default": "2027-01-01"
+          }
+        },
+        "blocks": [
+          {
+            "type": "hero",
+            "label": "{param.event}",
+            "value": "{countdown.@target.days}d",
+            "detail": "Until {countdown.@target.date}",
+            "badge": "{countdown.@target.pct}%",
+            "tone": "accent",
+            "symbol": "flame",
+            "progress": "{countdown.@target.pct}"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "focus-timer",
+      "name": "Focus Timer",
+      "description": "Warm dark 25-minute Pomodoro sprint chronometer with inline Start/Pause and Reset controls.",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "tags": [
+        "focus",
+        "timer",
+        "productivity",
+        "dark"
+      ],
+      "size": "4x2",
+      "bytes": 590,
+      "shareLink": "https://vulcanlauncher.dev/design/#c=eyJ2IjoxLCJpZCI6ImZvY3VzLXRpbWVyIiwibmFtZSI6IkZvY3VzIFRpbWVyIiwic2l6ZSI6IjR4MiIsInJlZnJlc2giOiJzdGF0aWMiLCJjb2xvcnMiOnsiYmciOiIjMUUxRDFCIiwidGV4dCI6IiNGNEYxRUEiLCJhY2NlbnQiOiIjRTg3MjFDIn0sImJsb2NrcyI6W3sidHlwZSI6Imhlcm8iLCJsYWJlbCI6IkRFRVAgV09SSyIsInZhbHVlIjoie3RpbWVyLmZvY3VzLnJlbWFpbmluZ30iLCJkZXRhaWwiOiJ7dGltZS5ncmVldGluZ30gwrcgVGFwIFN0YXJ0IGZvciBhIDI1bSBzcHJpbnQiLCJiYWRnZSI6Int0aW1lci5mb2N1cy5zdGF0ZX0iLCJ0b25lIjoiYWNjZW50IiwiY2hyb25vbWV0ZXJUYXJnZXRNcyI6Int0aW1lci5mb2N1cy50YXJnZXRfbXN9IiwiY291bnREb3duIjp0cnVlfSx7InR5cGUiOiJjaGlwcyIsIml0ZW1zIjpbeyJsYWJlbCI6IlN0YXJ0IC8gUGF1c2UiLCJzeW1ib2wiOiJwbGF5IiwiYWN0aW9uSWQiOiJ0aW1lcjpmb2N1czp0b2dnbGU6MjUiLCJpbmxpbmUiOnRydWV9LHsibGFiZWwiOiJSZXNldCIsInN5bWJvbCI6InJlZnJlc2giLCJhY3Rpb25JZCI6InRpbWVyOmZvY3VzOnJlc2V0IiwiaW5saW5lIjp0cnVlfV19XX0",
+      "editorLink": "https://vulcanlauncher.dev/cards/#c=eyJ2IjoxLCJpZCI6ImZvY3VzLXRpbWVyIiwibmFtZSI6IkZvY3VzIFRpbWVyIiwic2l6ZSI6IjR4MiIsInJlZnJlc2giOiJzdGF0aWMiLCJjb2xvcnMiOnsiYmciOiIjMUUxRDFCIiwidGV4dCI6IiNGNEYxRUEiLCJhY2NlbnQiOiIjRTg3MjFDIn0sImJsb2NrcyI6W3sidHlwZSI6Imhlcm8iLCJsYWJlbCI6IkRFRVAgV09SSyIsInZhbHVlIjoie3RpbWVyLmZvY3VzLnJlbWFpbmluZ30iLCJkZXRhaWwiOiJ7dGltZS5ncmVldGluZ30gwrcgVGFwIFN0YXJ0IGZvciBhIDI1bSBzcHJpbnQiLCJiYWRnZSI6Int0aW1lci5mb2N1cy5zdGF0ZX0iLCJ0b25lIjoiYWNjZW50IiwiY2hyb25vbWV0ZXJUYXJnZXRNcyI6Int0aW1lci5mb2N1cy50YXJnZXRfbXN9IiwiY291bnREb3duIjp0cnVlfSx7InR5cGUiOiJjaGlwcyIsIml0ZW1zIjpbeyJsYWJlbCI6IlN0YXJ0IC8gUGF1c2UiLCJzeW1ib2wiOiJwbGF5IiwiYWN0aW9uSWQiOiJ0aW1lcjpmb2N1czp0b2dnbGU6MjUiLCJpbmxpbmUiOnRydWV9LHsibGFiZWwiOiJSZXNldCIsInN5bWJvbCI6InJlZnJlc2giLCJhY3Rpb25JZCI6InRpbWVyOmZvY3VzOnJlc2V0IiwiaW5saW5lIjp0cnVlfV19XX0",
+      "card": {
+        "v": 1,
+        "id": "focus-timer",
+        "name": "Focus Timer",
+        "size": "4x2",
+        "refresh": "static",
+        "colors": {
+          "bg": "#1E1D1B",
+          "text": "#F4F1EA",
+          "accent": "#E8721C"
+        },
+        "blocks": [
+          {
+            "type": "hero",
+            "label": "DEEP WORK",
+            "value": "{timer.focus.remaining}",
+            "detail": "{time.greeting} · Tap Start for a 25m sprint",
+            "badge": "{timer.focus.state}",
+            "tone": "accent",
+            "chronometerTargetMs": "{timer.focus.target_ms}",
+            "countDown": true
+          },
+          {
+            "type": "chips",
+            "items": [
+              {
+                "label": "Start / Pause",
+                "symbol": "play",
+                "actionId": "timer:focus:toggle:25",
+                "inline": true
+              },
+              {
+                "label": "Reset",
+                "symbol": "refresh",
+                "actionId": "timer:focus:reset",
+                "inline": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "hydration-counter",
+      "name": "Hydration Counter",
+      "description": "Daily water tracker with persistent streak, 7-day habit dots, and one-tap +1 / Undo / Reset.",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "tags": [
+        "habits",
+        "health",
+        "counter"
+      ],
+      "size": "4x2",
+      "bytes": 812,
+      "shareLink": "https://vulcanlauncher.dev/design/#c=eyJ2IjoxLCJpZCI6ImRhaWx5LWh5ZHJhdGlvbiIsIm5hbWUiOiJIeWRyYXRpb24iLCJzaXplIjoiNHgyIiwicmVmcmVzaCI6InN0YXRpYyIsInBhcmFtcyI6eyJnb2FsIjp7InR5cGUiOiJpbnQiLCJsYWJlbCI6IkRhaWx5IGdsYXNzZXMiLCJkZWZhdWx0IjoiOCIsIm1pbiI6MSwibWF4IjozMH19LCJibG9ja3MiOlt7InR5cGUiOiJoZXJvIiwibGFiZWwiOiJXQVRFUiBUT0RBWSDCtyB7Y291bnRlci53YXRlci5zdHJlYWt9RCBTVFJFQUsiLCJ2YWx1ZSI6Intjb3VudGVyLndhdGVyLnZhbHVlfSAvIHtwYXJhbS5nb2FsfSIsImRldGFpbCI6IntkYXRlLndlZWtkYXl9IMK3IHtjb3VudGVyLndhdGVyLnBjdDpAZ29hbH0lIG9mIGRhaWx5IGdvYWwiLCJiYWRnZSI6IkhBQklUIiwidG9uZSI6Im9rIiwic3ltYm9sIjoiZHJvcGxldCIsInByb2dyZXNzIjoie2NvdW50ZXIud2F0ZXIucGN0OkBnb2FsfSJ9LHsidHlwZSI6ImRvdHMiLCJzb3VyY2UiOiJjb3VudGVyLndhdGVyLndlZWsiLCJsYWJlbHMiOlsiTSIsIlQiLCJXIiwiVCIsIkYiLCJTIiwiUyJdfSx7InR5cGUiOiJjaGlwcyIsIml0ZW1zIjpbeyJsYWJlbCI6IisxIGdsYXNzIiwic3ltYm9sIjoiZHJvcGxldCIsImFjdGlvbklkIjoiY291bnRlcjp3YXRlcjorMSIsImlubGluZSI6dHJ1ZX0seyJsYWJlbCI6IlVuZG8iLCJzeW1ib2wiOiJwcmV2IiwiYWN0aW9uSWQiOiJjb3VudGVyOndhdGVyOi0xIiwiaW5saW5lIjp0cnVlfSx7ImxhYmVsIjoiUmVzZXQiLCJzeW1ib2wiOiJyZWZyZXNoIiwiYWN0aW9uSWQiOiJjb3VudGVyOndhdGVyOnJlc2V0IiwiaW5saW5lIjp0cnVlfV19XX0",
+      "editorLink": "https://vulcanlauncher.dev/cards/#c=eyJ2IjoxLCJpZCI6ImRhaWx5LWh5ZHJhdGlvbiIsIm5hbWUiOiJIeWRyYXRpb24iLCJzaXplIjoiNHgyIiwicmVmcmVzaCI6InN0YXRpYyIsInBhcmFtcyI6eyJnb2FsIjp7InR5cGUiOiJpbnQiLCJsYWJlbCI6IkRhaWx5IGdsYXNzZXMiLCJkZWZhdWx0IjoiOCIsIm1pbiI6MSwibWF4IjozMH19LCJibG9ja3MiOlt7InR5cGUiOiJoZXJvIiwibGFiZWwiOiJXQVRFUiBUT0RBWSDCtyB7Y291bnRlci53YXRlci5zdHJlYWt9RCBTVFJFQUsiLCJ2YWx1ZSI6Intjb3VudGVyLndhdGVyLnZhbHVlfSAvIHtwYXJhbS5nb2FsfSIsImRldGFpbCI6IntkYXRlLndlZWtkYXl9IMK3IHtjb3VudGVyLndhdGVyLnBjdDpAZ29hbH0lIG9mIGRhaWx5IGdvYWwiLCJiYWRnZSI6IkhBQklUIiwidG9uZSI6Im9rIiwic3ltYm9sIjoiZHJvcGxldCIsInByb2dyZXNzIjoie2NvdW50ZXIud2F0ZXIucGN0OkBnb2FsfSJ9LHsidHlwZSI6ImRvdHMiLCJzb3VyY2UiOiJjb3VudGVyLndhdGVyLndlZWsiLCJsYWJlbHMiOlsiTSIsIlQiLCJXIiwiVCIsIkYiLCJTIiwiUyJdfSx7InR5cGUiOiJjaGlwcyIsIml0ZW1zIjpbeyJsYWJlbCI6IisxIGdsYXNzIiwic3ltYm9sIjoiZHJvcGxldCIsImFjdGlvbklkIjoiY291bnRlcjp3YXRlcjorMSIsImlubGluZSI6dHJ1ZX0seyJsYWJlbCI6IlVuZG8iLCJzeW1ib2wiOiJwcmV2IiwiYWN0aW9uSWQiOiJjb3VudGVyOndhdGVyOi0xIiwiaW5saW5lIjp0cnVlfSx7ImxhYmVsIjoiUmVzZXQiLCJzeW1ib2wiOiJyZWZyZXNoIiwiYWN0aW9uSWQiOiJjb3VudGVyOndhdGVyOnJlc2V0IiwiaW5saW5lIjp0cnVlfV19XX0",
+      "card": {
+        "v": 1,
+        "id": "daily-hydration",
+        "name": "Hydration",
+        "size": "4x2",
+        "refresh": "static",
+        "params": {
+          "goal": {
+            "type": "int",
+            "label": "Daily glasses",
+            "default": "8",
+            "min": 1,
+            "max": 30
+          }
+        },
+        "blocks": [
+          {
+            "type": "hero",
+            "label": "WATER TODAY · {counter.water.streak}D STREAK",
+            "value": "{counter.water.value} / {param.goal}",
+            "detail": "{date.weekday} · {counter.water.pct:@goal}% of daily goal",
+            "badge": "HABIT",
+            "tone": "ok",
+            "symbol": "droplet",
+            "progress": "{counter.water.pct:@goal}"
+          },
+          {
+            "type": "dots",
+            "source": "counter.water.week",
+            "labels": [
+              "M",
+              "T",
+              "W",
+              "T",
+              "F",
+              "S",
+              "S"
+            ]
+          },
+          {
+            "type": "chips",
+            "items": [
+              {
+                "label": "+1 glass",
+                "symbol": "droplet",
+                "actionId": "counter:water:+1",
+                "inline": true
+              },
+              {
+                "label": "Undo",
+                "symbol": "prev",
+                "actionId": "counter:water:-1",
+                "inline": true
+              },
+              {
+                "label": "Reset",
+                "symbol": "refresh",
+                "actionId": "counter:water:reset",
+                "inline": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "now-playing",
+      "name": "Now Playing",
+      "description": "Midnight vinyl media player with custom SVG transport icons, playback status, and next event.",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "tags": [
+        "media",
+        "music",
+        "svg",
+        "dark"
+      ],
+      "size": "5x2",
+      "bytes": 798,
+      "shareLink": "https://vulcanlauncher.dev/design/#c=eyJ2IjoxLCJpZCI6Im5vdy1wbGF5aW5nIiwibmFtZSI6Ik5vdyBQbGF5aW5nIiwic2l6ZSI6IjV4MiIsInJlZnJlc2giOiJtaW51dGUiLCJjb2xvcnMiOnsiYmciOiIjMTUxOTFGIiwidGV4dCI6IiNGMkY1RjgiLCJhY2NlbnQiOiIjNUNDOEZGIn0sImJsb2NrcyI6W3sidHlwZSI6Imhlcm8iLCJsYWJlbCI6Ik5PVyBQTEFZSU5HIiwidmFsdWUiOiJ7bWVkaWEudGl0bGV9IiwiZGV0YWlsIjoie21lZGlhLmFydGlzdH0gwrcge25leHRfZXZlbnQudGl0bGV9ICh7bmV4dF9ldmVudC5pbn0pIiwiYmFkZ2UiOiJ7bWVkaWEuc3RhdGV9IiwidG9uZSI6ImFjY2VudCIsInN5bWJvbCI6InN2ZzpNMTIgMmExMCAxMCAwIDEgMCAxMCAxMEExMCAxMCAwIDAgMCAxMiAyWm0wIDdhMyAzIDAgMSAxLTMgM2EzIDMgMCAwIDEgMy0zWm0wIDJhMSAxIDAgMSAwIDEgMWExIDEgMCAwIDAtMS0xWiJ9LHsidHlwZSI6ImNoaXBzIiwiaXRlbXMiOlt7ImxhYmVsIjoiUHJldiIsInN5bWJvbCI6InN2Z2Y6TTYgNWgyLjV2MTRINnpNMTggNS41djEzTDkuNSAxMnoiLCJhY3Rpb25JZCI6Im1lZGlhOnByZXYiLCJpbmxpbmUiOnRydWV9LHsibGFiZWwiOiJQbGF5IC8gUGF1c2UiLCJzeW1ib2wiOiJzdmdmOk02IDVsOSA3LTkgN3pNMTcgNWgyLjV2MTRIMTd6IiwiYWN0aW9uSWQiOiJtZWRpYTp0b2dnbGUiLCJpbmxpbmUiOnRydWV9LHsibGFiZWwiOiJOZXh0Iiwic3ltYm9sIjoic3ZnZjpNNiA1LjVMMTQuNSAxMkw2IDE4LjV6TTE1LjUgNUgxOHYxNGgtMi41eiIsImFjdGlvbklkIjoibWVkaWE6bmV4dCIsImlubGluZSI6dHJ1ZX1dfV19",
+      "editorLink": "https://vulcanlauncher.dev/cards/#c=eyJ2IjoxLCJpZCI6Im5vdy1wbGF5aW5nIiwibmFtZSI6Ik5vdyBQbGF5aW5nIiwic2l6ZSI6IjV4MiIsInJlZnJlc2giOiJtaW51dGUiLCJjb2xvcnMiOnsiYmciOiIjMTUxOTFGIiwidGV4dCI6IiNGMkY1RjgiLCJhY2NlbnQiOiIjNUNDOEZGIn0sImJsb2NrcyI6W3sidHlwZSI6Imhlcm8iLCJsYWJlbCI6Ik5PVyBQTEFZSU5HIiwidmFsdWUiOiJ7bWVkaWEudGl0bGV9IiwiZGV0YWlsIjoie21lZGlhLmFydGlzdH0gwrcge25leHRfZXZlbnQudGl0bGV9ICh7bmV4dF9ldmVudC5pbn0pIiwiYmFkZ2UiOiJ7bWVkaWEuc3RhdGV9IiwidG9uZSI6ImFjY2VudCIsInN5bWJvbCI6InN2ZzpNMTIgMmExMCAxMCAwIDEgMCAxMCAxMEExMCAxMCAwIDAgMCAxMiAyWm0wIDdhMyAzIDAgMSAxLTMgM2EzIDMgMCAwIDEgMy0zWm0wIDJhMSAxIDAgMSAwIDEgMWExIDEgMCAwIDAtMS0xWiJ9LHsidHlwZSI6ImNoaXBzIiwiaXRlbXMiOlt7ImxhYmVsIjoiUHJldiIsInN5bWJvbCI6InN2Z2Y6TTYgNWgyLjV2MTRINnpNMTggNS41djEzTDkuNSAxMnoiLCJhY3Rpb25JZCI6Im1lZGlhOnByZXYiLCJpbmxpbmUiOnRydWV9LHsibGFiZWwiOiJQbGF5IC8gUGF1c2UiLCJzeW1ib2wiOiJzdmdmOk02IDVsOSA3LTkgN3pNMTcgNWgyLjV2MTRIMTd6IiwiYWN0aW9uSWQiOiJtZWRpYTp0b2dnbGUiLCJpbmxpbmUiOnRydWV9LHsibGFiZWwiOiJOZXh0Iiwic3ltYm9sIjoic3ZnZjpNNiA1LjVMMTQuNSAxMkw2IDE4LjV6TTE1LjUgNUgxOHYxNGgtMi41eiIsImFjdGlvbklkIjoibWVkaWE6bmV4dCIsImlubGluZSI6dHJ1ZX1dfV19",
+      "card": {
+        "v": 1,
+        "id": "now-playing",
+        "name": "Now Playing",
+        "size": "5x2",
+        "refresh": "minute",
+        "colors": {
+          "bg": "#15191F",
+          "text": "#F2F5F8",
+          "accent": "#5CC8FF"
+        },
+        "blocks": [
+          {
+            "type": "hero",
+            "label": "NOW PLAYING",
+            "value": "{media.title}",
+            "detail": "{media.artist} · {next_event.title} ({next_event.in})",
+            "badge": "{media.state}",
+            "tone": "accent",
+            "symbol": "svg:M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 7a3 3 0 1 1-3 3a3 3 0 0 1 3-3Zm0 2a1 1 0 1 0 1 1a1 1 0 0 0-1-1Z"
+          },
+          {
+            "type": "chips",
+            "items": [
+              {
+                "label": "Prev",
+                "symbol": "svgf:M6 5h2.5v14H6zM18 5.5v13L9.5 12z",
+                "actionId": "media:prev",
+                "inline": true
+              },
+              {
+                "label": "Play / Pause",
+                "symbol": "svgf:M6 5l9 7-9 7zM17 5h2.5v14H17z",
+                "actionId": "media:toggle",
+                "inline": true
+              },
+              {
+                "label": "Next",
+                "symbol": "svgf:M6 5.5L14.5 12L6 18.5zM15.5 5H18v14h-2.5z",
+                "actionId": "media:next",
+                "inline": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "system-pulse",
+      "name": "System Pulse",
+      "description": "Full local device telemetry: battery health, RAM history sparkline, free storage and uptime.",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "tags": [
+        "telemetry",
+        "battery",
+        "system"
+      ],
+      "size": "5x2",
+      "bytes": 828,
+      "shareLink": "https://vulcanlauncher.dev/design/#c=eyJ2IjoxLCJpZCI6InN5c3RlbS1wdWxzZSIsIm5hbWUiOiJTeXN0ZW0gUHVsc2UiLCJzaXplIjoiNXgyIiwicmVmcmVzaCI6ImJhdHRlcnkiLCJwYXJhbXMiOnsiZmFocmVuaGVpdCI6eyJ0eXBlIjoidG9nZ2xlIiwibGFiZWwiOiJUZW1wZXJhdHVyZSBpbiDCsEYiLCJkZWZhdWx0IjpmYWxzZX0sImNoYXJ0Ijp7InR5cGUiOiJjaG9pY2UiLCJsYWJlbCI6Ikhpc3Rvcnkgc3R5bGUiLCJvcHRpb25zIjpbImJhcnMiLCJsaW5lIl0sImRlZmF1bHQiOiJiYXJzIn19LCJibG9ja3MiOlt7InR5cGUiOiJoZXJvIiwibGFiZWwiOiJERVZJQ0UgVEVMRU1FVFJZIiwidmFsdWUiOiJ7YmF0dGVyeS5wY3R9JSIsImRldGFpbCI6IntiYXR0ZXJ5LnN0YXRlX2xhYmVsfSDCtyB7YmF0dGVyeS50ZW1wfSDCtyB7YmF0dGVyeS52b2x0c31WIiwiYmFkZ2UiOiJ7YmF0dGVyeS5zdGF0ZX0iLCJ0b25lIjoie2JhdHRlcnkudG9uZX0iLCJzeW1ib2wiOiJib2x0IiwicHJvZ3Jlc3MiOiJ7YmF0dGVyeS5wY3R9In0seyJ0eXBlIjoic3BhcmtsaW5lIiwic291cmNlIjoicmFtLmhpc3RvcnkiLCJzdHlsZSI6IntwYXJhbS5jaGFydH0iLCJtaW5MYWJlbCI6IlJBTSB0cmVuZCIsIm1heExhYmVsIjoie3JhbS5wY3R9JSIsImFsdFRleHQiOiJSQU0gdXNhZ2UgaGlzdG9yeSJ9LHsidHlwZSI6ImNvbHVtbnMiLCJpdGVtcyI6W3sibGFiZWwiOiJSQU0iLCJ2YWx1ZSI6IntyYW0udXNlZF9nYn0ve3JhbS50b3RhbF9nYn1HIn0seyJsYWJlbCI6IkZSRUUiLCJ2YWx1ZSI6IntzdG9yYWdlLmZyZWVfZ2J9IEdCIn0seyJsYWJlbCI6IlVQVElNRSIsInZhbHVlIjoie2RldmljZS51cHRpbWV9In1dfV19",
+      "editorLink": "https://vulcanlauncher.dev/cards/#c=eyJ2IjoxLCJpZCI6InN5c3RlbS1wdWxzZSIsIm5hbWUiOiJTeXN0ZW0gUHVsc2UiLCJzaXplIjoiNXgyIiwicmVmcmVzaCI6ImJhdHRlcnkiLCJwYXJhbXMiOnsiZmFocmVuaGVpdCI6eyJ0eXBlIjoidG9nZ2xlIiwibGFiZWwiOiJUZW1wZXJhdHVyZSBpbiDCsEYiLCJkZWZhdWx0IjpmYWxzZX0sImNoYXJ0Ijp7InR5cGUiOiJjaG9pY2UiLCJsYWJlbCI6Ikhpc3Rvcnkgc3R5bGUiLCJvcHRpb25zIjpbImJhcnMiLCJsaW5lIl0sImRlZmF1bHQiOiJiYXJzIn19LCJibG9ja3MiOlt7InR5cGUiOiJoZXJvIiwibGFiZWwiOiJERVZJQ0UgVEVMRU1FVFJZIiwidmFsdWUiOiJ7YmF0dGVyeS5wY3R9JSIsImRldGFpbCI6IntiYXR0ZXJ5LnN0YXRlX2xhYmVsfSDCtyB7YmF0dGVyeS50ZW1wfSDCtyB7YmF0dGVyeS52b2x0c31WIiwiYmFkZ2UiOiJ7YmF0dGVyeS5zdGF0ZX0iLCJ0b25lIjoie2JhdHRlcnkudG9uZX0iLCJzeW1ib2wiOiJib2x0IiwicHJvZ3Jlc3MiOiJ7YmF0dGVyeS5wY3R9In0seyJ0eXBlIjoic3BhcmtsaW5lIiwic291cmNlIjoicmFtLmhpc3RvcnkiLCJzdHlsZSI6IntwYXJhbS5jaGFydH0iLCJtaW5MYWJlbCI6IlJBTSB0cmVuZCIsIm1heExhYmVsIjoie3JhbS5wY3R9JSIsImFsdFRleHQiOiJSQU0gdXNhZ2UgaGlzdG9yeSJ9LHsidHlwZSI6ImNvbHVtbnMiLCJpdGVtcyI6W3sibGFiZWwiOiJSQU0iLCJ2YWx1ZSI6IntyYW0udXNlZF9nYn0ve3JhbS50b3RhbF9nYn1HIn0seyJsYWJlbCI6IkZSRUUiLCJ2YWx1ZSI6IntzdG9yYWdlLmZyZWVfZ2J9IEdCIn0seyJsYWJlbCI6IlVQVElNRSIsInZhbHVlIjoie2RldmljZS51cHRpbWV9In1dfV19",
+      "card": {
+        "v": 1,
+        "id": "system-pulse",
+        "name": "System Pulse",
+        "size": "5x2",
+        "refresh": "battery",
+        "params": {
+          "fahrenheit": {
+            "type": "toggle",
+            "label": "Temperature in °F",
+            "default": false
+          },
+          "chart": {
+            "type": "choice",
+            "label": "History style",
+            "options": [
+              "bars",
+              "line"
+            ],
+            "default": "bars"
+          }
+        },
+        "blocks": [
+          {
+            "type": "hero",
+            "label": "DEVICE TELEMETRY",
+            "value": "{battery.pct}%",
+            "detail": "{battery.state_label} · {battery.temp} · {battery.volts}V",
+            "badge": "{battery.state}",
+            "tone": "{battery.tone}",
+            "symbol": "bolt",
+            "progress": "{battery.pct}"
+          },
+          {
+            "type": "sparkline",
+            "source": "ram.history",
+            "style": "{param.chart}",
+            "minLabel": "RAM trend",
+            "maxLabel": "{ram.pct}%",
+            "altText": "RAM usage history"
+          },
+          {
+            "type": "columns",
+            "items": [
+              {
+                "label": "RAM",
+                "value": "{ram.used_gb}/{ram.total_gb}G"
+              },
+              {
+                "label": "FREE",
+                "value": "{storage.free_gb} GB"
+              },
+              {
+                "label": "UPTIME",
+                "value": "{device.uptime}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "world-clocks",
+      "name": "World Clocks",
+      "description": "Four configurable time zones with automatic day/night sun and moon symbols.",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "tags": [
+        "clock",
+        "travel",
+        "time"
+      ],
+      "size": "5x1",
+      "bytes": 752,
+      "shareLink": "https://vulcanlauncher.dev/design/#c=eyJ2IjoxLCJpZCI6IndvcmxkLWNsb2NrcyIsIm5hbWUiOiJXb3JsZCBDbG9ja3MiLCJzaXplIjoiNXgxIiwicmVmcmVzaCI6Im1pbnV0ZSIsInBhcmFtcyI6eyJjMSI6eyJ0eXBlIjoidHoiLCJsYWJlbCI6IkNpdHkgMSIsImRlZmF1bHQiOiJBc2lhL0tvbGthdGEifSwiYzIiOnsidHlwZSI6InR6IiwibGFiZWwiOiJDaXR5IDIiLCJkZWZhdWx0IjoiQXNpYS9Ub2t5byJ9LCJjMyI6eyJ0eXBlIjoidHoiLCJsYWJlbCI6IkNpdHkgMyIsImRlZmF1bHQiOiJFdXJvcGUvTG9uZG9uIn0sImM0Ijp7InR5cGUiOiJ0eiIsImxhYmVsIjoiQ2l0eSA0IiwiZGVmYXVsdCI6IkFtZXJpY2EvTmV3X1lvcmsifSwidXNlMjRoIjp7InR5cGUiOiJ0b2dnbGUiLCJsYWJlbCI6IjI0LWhvdXIgdGltZSIsImRlZmF1bHQiOnRydWV9fSwiYmxvY2tzIjpbeyJ0eXBlIjoiY29sdW1ucyIsIml0ZW1zIjpbeyJsYWJlbCI6Int0ei5AYzEuY29kZX0iLCJzeW1ib2wiOiJ7dHouQGMxLnN5bWJvbH0iLCJ2YWx1ZSI6Int0ei5AYzEudGltZX0ifSx7ImxhYmVsIjoie3R6LkBjMi5jb2RlfSIsInN5bWJvbCI6Int0ei5AYzIuc3ltYm9sfSIsInZhbHVlIjoie3R6LkBjMi50aW1lfSJ9LHsibGFiZWwiOiJ7dHouQGMzLmNvZGV9Iiwic3ltYm9sIjoie3R6LkBjMy5zeW1ib2x9IiwidmFsdWUiOiJ7dHouQGMzLnRpbWV9In0seyJsYWJlbCI6Int0ei5AYzQuY29kZX0iLCJzeW1ib2wiOiJ7dHouQGM0LnN5bWJvbH0iLCJ2YWx1ZSI6Int0ei5AYzQudGltZX0ifV19XX0",
+      "editorLink": "https://vulcanlauncher.dev/cards/#c=eyJ2IjoxLCJpZCI6IndvcmxkLWNsb2NrcyIsIm5hbWUiOiJXb3JsZCBDbG9ja3MiLCJzaXplIjoiNXgxIiwicmVmcmVzaCI6Im1pbnV0ZSIsInBhcmFtcyI6eyJjMSI6eyJ0eXBlIjoidHoiLCJsYWJlbCI6IkNpdHkgMSIsImRlZmF1bHQiOiJBc2lhL0tvbGthdGEifSwiYzIiOnsidHlwZSI6InR6IiwibGFiZWwiOiJDaXR5IDIiLCJkZWZhdWx0IjoiQXNpYS9Ub2t5byJ9LCJjMyI6eyJ0eXBlIjoidHoiLCJsYWJlbCI6IkNpdHkgMyIsImRlZmF1bHQiOiJFdXJvcGUvTG9uZG9uIn0sImM0Ijp7InR5cGUiOiJ0eiIsImxhYmVsIjoiQ2l0eSA0IiwiZGVmYXVsdCI6IkFtZXJpY2EvTmV3X1lvcmsifSwidXNlMjRoIjp7InR5cGUiOiJ0b2dnbGUiLCJsYWJlbCI6IjI0LWhvdXIgdGltZSIsImRlZmF1bHQiOnRydWV9fSwiYmxvY2tzIjpbeyJ0eXBlIjoiY29sdW1ucyIsIml0ZW1zIjpbeyJsYWJlbCI6Int0ei5AYzEuY29kZX0iLCJzeW1ib2wiOiJ7dHouQGMxLnN5bWJvbH0iLCJ2YWx1ZSI6Int0ei5AYzEudGltZX0ifSx7ImxhYmVsIjoie3R6LkBjMi5jb2RlfSIsInN5bWJvbCI6Int0ei5AYzIuc3ltYm9sfSIsInZhbHVlIjoie3R6LkBjMi50aW1lfSJ9LHsibGFiZWwiOiJ7dHouQGMzLmNvZGV9Iiwic3ltYm9sIjoie3R6LkBjMy5zeW1ib2x9IiwidmFsdWUiOiJ7dHouQGMzLnRpbWV9In0seyJsYWJlbCI6Int0ei5AYzQuY29kZX0iLCJzeW1ib2wiOiJ7dHouQGM0LnN5bWJvbH0iLCJ2YWx1ZSI6Int0ei5AYzQudGltZX0ifV19XX0",
+      "card": {
+        "v": 1,
+        "id": "world-clocks",
+        "name": "World Clocks",
+        "size": "5x1",
+        "refresh": "minute",
+        "params": {
+          "c1": {
+            "type": "tz",
+            "label": "City 1",
+            "default": "Asia/Kolkata"
+          },
+          "c2": {
+            "type": "tz",
+            "label": "City 2",
+            "default": "Asia/Tokyo"
+          },
+          "c3": {
+            "type": "tz",
+            "label": "City 3",
+            "default": "Europe/London"
+          },
+          "c4": {
+            "type": "tz",
+            "label": "City 4",
+            "default": "America/New_York"
+          },
+          "use24h": {
+            "type": "toggle",
+            "label": "24-hour time",
+            "default": true
+          }
+        },
+        "blocks": [
+          {
+            "type": "columns",
+            "items": [
+              {
+                "label": "{tz.@c1.code}",
+                "symbol": "{tz.@c1.symbol}",
+                "value": "{tz.@c1.time}"
+              },
+              {
+                "label": "{tz.@c2.code}",
+                "symbol": "{tz.@c2.symbol}",
+                "value": "{tz.@c2.time}"
+              },
+              {
+                "label": "{tz.@c3.code}",
+                "symbol": "{tz.@c3.symbol}",
+                "value": "{tz.@c3.time}"
+              },
+              {
+                "label": "{tz.@c4.code}",
+                "symbol": "{tz.@c4.symbol}",
+                "value": "{tz.@c4.time}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "year-progress",
+      "name": "Year Progress",
+      "description": "12-month dot matrix with exact year percentage, week count, and today's progress.",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "tags": [
+        "time",
+        "progress",
+        "minimal"
+      ],
+      "size": "5x2",
+      "bytes": 818,
+      "shareLink": "https://vulcanlauncher.dev/design/#c=eyJ2IjoxLCJpZCI6InllYXItcHJvZ3Jlc3MiLCJuYW1lIjoiWWVhciBQcm9ncmVzcyIsInNpemUiOiI1eDIiLCJyZWZyZXNoIjoibWludXRlIiwicGFyYW1zIjp7ImJhZGdlIjp7InR5cGUiOiJ0ZXh0IiwibGFiZWwiOiJCYWRnZSIsImRlZmF1bHQiOiJRe2RhdGUucXVhcnRlcn0gwrcge2RhdGUubW9udGhfc2hvcnR9In0sInNob3dTdWJTdGF0cyI6eyJ0eXBlIjoidG9nZ2xlIiwibGFiZWwiOiJTaG93IHdlZWsgLyBtb250aCAvIHRvZGF5IiwiZGVmYXVsdCI6dHJ1ZX19LCJibG9ja3MiOlt7InR5cGUiOiJoZXJvIiwibGFiZWwiOiJ7ZGF0ZS55ZWFyfSBQUk9HUkVTUyIsInZhbHVlIjoie3llYXIucGN0MX0lIiwiZGV0YWlsIjoiRGF5IHt5ZWFyLmRheX0gb2Yge3llYXIuZGF5c30gwrcge3llYXIuZGF5c19sZWZ0fSBkYXlzIGxlZnQiLCJiYWRnZSI6IntwYXJhbS5iYWRnZX0iLCJ0b25lIjoiYWNjZW50IiwicHJvZ3Jlc3MiOiJ7eWVhci5wY3R9In0seyJ0eXBlIjoiZG90cyIsInNvdXJjZSI6InllYXIubW9udGhzIiwibGFiZWxzIjpbIkoiLCJGIiwiTSIsIkEiLCJNIiwiSiIsIkoiLCJBIiwiUyIsIk8iLCJOIiwiRCJdLCJhbHRUZXh0IjoiTW9udGgge2RhdGUubW9udGh9IG9mIDEyIn0seyJ0eXBlIjoiY29sdW1ucyIsIndoZW4iOiJ7cGFyYW0uc2hvd1N1YlN0YXRzfSIsIml0ZW1zIjpbeyJsYWJlbCI6IldFRUsiLCJ2YWx1ZSI6IntkYXRlLndlZWt9L3tkYXRlLndlZWtzX2luX3llYXJ9In0seyJsYWJlbCI6Ik1PTlRIIiwidmFsdWUiOiJ7bW9udGgucGN0fSUifSx7ImxhYmVsIjoiVE9EQVkiLCJ2YWx1ZSI6IntkYXkucGN0fSUifV19XX0",
+      "editorLink": "https://vulcanlauncher.dev/cards/#c=eyJ2IjoxLCJpZCI6InllYXItcHJvZ3Jlc3MiLCJuYW1lIjoiWWVhciBQcm9ncmVzcyIsInNpemUiOiI1eDIiLCJyZWZyZXNoIjoibWludXRlIiwicGFyYW1zIjp7ImJhZGdlIjp7InR5cGUiOiJ0ZXh0IiwibGFiZWwiOiJCYWRnZSIsImRlZmF1bHQiOiJRe2RhdGUucXVhcnRlcn0gwrcge2RhdGUubW9udGhfc2hvcnR9In0sInNob3dTdWJTdGF0cyI6eyJ0eXBlIjoidG9nZ2xlIiwibGFiZWwiOiJTaG93IHdlZWsgLyBtb250aCAvIHRvZGF5IiwiZGVmYXVsdCI6dHJ1ZX19LCJibG9ja3MiOlt7InR5cGUiOiJoZXJvIiwibGFiZWwiOiJ7ZGF0ZS55ZWFyfSBQUk9HUkVTUyIsInZhbHVlIjoie3llYXIucGN0MX0lIiwiZGV0YWlsIjoiRGF5IHt5ZWFyLmRheX0gb2Yge3llYXIuZGF5c30gwrcge3llYXIuZGF5c19sZWZ0fSBkYXlzIGxlZnQiLCJiYWRnZSI6IntwYXJhbS5iYWRnZX0iLCJ0b25lIjoiYWNjZW50IiwicHJvZ3Jlc3MiOiJ7eWVhci5wY3R9In0seyJ0eXBlIjoiZG90cyIsInNvdXJjZSI6InllYXIubW9udGhzIiwibGFiZWxzIjpbIkoiLCJGIiwiTSIsIkEiLCJNIiwiSiIsIkoiLCJBIiwiUyIsIk8iLCJOIiwiRCJdLCJhbHRUZXh0IjoiTW9udGgge2RhdGUubW9udGh9IG9mIDEyIn0seyJ0eXBlIjoiY29sdW1ucyIsIndoZW4iOiJ7cGFyYW0uc2hvd1N1YlN0YXRzfSIsIml0ZW1zIjpbeyJsYWJlbCI6IldFRUsiLCJ2YWx1ZSI6IntkYXRlLndlZWt9L3tkYXRlLndlZWtzX2luX3llYXJ9In0seyJsYWJlbCI6Ik1PTlRIIiwidmFsdWUiOiJ7bW9udGgucGN0fSUifSx7ImxhYmVsIjoiVE9EQVkiLCJ2YWx1ZSI6IntkYXkucGN0fSUifV19XX0",
+      "card": {
+        "v": 1,
+        "id": "year-progress",
+        "name": "Year Progress",
+        "size": "5x2",
+        "refresh": "minute",
+        "params": {
+          "badge": {
+            "type": "text",
+            "label": "Badge",
+            "default": "Q{date.quarter} · {date.month_short}"
+          },
+          "showSubStats": {
+            "type": "toggle",
+            "label": "Show week / month / today",
+            "default": true
+          }
+        },
+        "blocks": [
+          {
+            "type": "hero",
+            "label": "{date.year} PROGRESS",
+            "value": "{year.pct1}%",
+            "detail": "Day {year.day} of {year.days} · {year.days_left} days left",
+            "badge": "{param.badge}",
+            "tone": "accent",
+            "progress": "{year.pct}"
+          },
+          {
+            "type": "dots",
+            "source": "year.months",
+            "labels": [
+              "J",
+              "F",
+              "M",
+              "A",
+              "M",
+              "J",
+              "J",
+              "A",
+              "S",
+              "O",
+              "N",
+              "D"
+            ],
+            "altText": "Month {date.month} of 12"
+          },
+          {
+            "type": "columns",
+            "when": "{param.showSubStats}",
+            "items": [
+              {
+                "label": "WEEK",
+                "value": "{date.week}/{date.weeks_in_year}"
+              },
+              {
+                "label": "MONTH",
+                "value": "{month.pct}%"
+              },
+              {
+                "label": "TODAY",
+                "value": "{day.pct}%"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "extensions": [
+    {
+      "slug": "vulcan-desk",
+      "name": "Vulcan Desk",
+      "packageId": "dev.vulcanlauncher.ext.desk",
+      "version": "0.1.0",
+      "description": "Zero-permission offline focus timer, habit streak tracker and quick notes (search prefix n).",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "protocol": 1,
+      "capabilities": [
+        "glance",
+        "card",
+        "search"
+      ],
+      "searchPrefix": "n",
+      "cards": [
+        {
+          "id": "focus",
+          "label": "Focus & Habits",
+          "size": "5x2"
+        },
+        {
+          "id": "streak",
+          "label": "Habit Streak",
+          "size": "5x1"
+        }
+      ],
+      "permissions": [],
+      "tags": [
+        "offline",
+        "focus",
+        "habits",
+        "notes"
+      ],
+      "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-desk-extension",
+      "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases",
+      "sha256": null
+    },
+    {
+      "slug": "vulcan-horizon",
+      "name": "Vulcan Horizon",
+      "packageId": "dev.vulcanlauncher.ext.horizon",
+      "version": "0.1.0",
+      "description": "Zero-permission offline year progress, 12-month dot matrix, world clocks and event countdown (search prefix t).",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "protocol": 1,
+      "capabilities": [
+        "glance",
+        "card",
+        "search"
+      ],
+      "searchPrefix": "t",
+      "cards": [
+        {
+          "id": "year",
+          "label": "Year Progress",
+          "size": "5x2"
+        },
+        {
+          "id": "world",
+          "label": "World Clocks",
+          "size": "5x1"
+        },
+        {
+          "id": "countdown",
+          "label": "Countdown",
+          "size": "5x1"
+        }
+      ],
+      "permissions": [],
+      "tags": [
+        "offline",
+        "time",
+        "clocks",
+        "calendar"
+      ],
+      "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-horizon-extension",
+      "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases",
+      "sha256": null
+    },
+    {
+      "slug": "vulcan-pulse",
+      "name": "Vulcan Pulse",
+      "packageId": "dev.vulcanlauncher.ext.pulse",
+      "version": "0.1.0",
+      "description": "Zero-permission local Android battery, RAM, storage and uptime telemetry (search prefix sys).",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "protocol": 1,
+      "capabilities": [
+        "glance",
+        "card",
+        "search"
+      ],
+      "searchPrefix": "sys",
+      "cards": [
+        {
+          "id": "system",
+          "label": "System Monitor",
+          "size": "5x2"
+        },
+        {
+          "id": "battery",
+          "label": "Battery Pill",
+          "size": "2x1"
+        },
+        {
+          "id": "storage",
+          "label": "RAM & Storage",
+          "size": "5x1"
+        }
+      ],
+      "permissions": [],
+      "tags": [
+        "offline",
+        "telemetry",
+        "battery",
+        "system"
+      ],
+      "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-pulse-extension",
+      "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases",
+      "sha256": null
+    },
+    {
+      "slug": "vulcan-weather",
+      "name": "Vulcan Weather",
+      "packageId": "dev.vulcanlauncher.ext.weather",
+      "version": "0.1.0",
+      "description": "Open-Meteo weather forecasts for Home cards, Glance, Now and Search (prefix w).",
+      "author": "krishnanunnir",
+      "authorUrl": "https://github.com/krishnanunnir",
+      "official": true,
+      "protocol": 1,
+      "capabilities": [
+        "glance",
+        "card",
+        "search"
+      ],
+      "searchPrefix": "w",
+      "cards": [
+        {
+          "id": "forecast",
+          "label": "Forecast",
+          "size": "5x2"
+        },
+        {
+          "id": "compact",
+          "label": "Compact",
+          "size": "2x1"
+        }
+      ],
+      "permissions": [
+        "INTERNET"
+      ],
+      "tags": [
+        "weather",
+        "forecast",
+        "glance"
+      ],
+      "sourceUrl": "https://github.com/krishnanunnir/vulcan-addons/tree/main/official-extensions/vulcan-weather-extension",
+      "downloadUrl": "https://github.com/krishnanunnir/vulcan-addons/releases",
+      "sha256": null
+    }
+  ]
+}

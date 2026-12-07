@@ -1,0 +1,44 @@
+{
+  "slug": "hydration-counter",
+  "name": "Hydration Counter",
+  "description": "Daily water tracker with persistent streak, 7-day habit dots, and one-tap +1 / Undo / Reset.",
+  "author": "krishnanunnir",
+  "authorUrl": "https://github.com/krishnanunnir",
+  "official": true,
+  "tags": ["habits", "health", "counter"],
+  "card": {
+    "v": 1,
+    "id": "daily-hydration",
+    "name": "Hydration",
+    "size": "4x2",
+    "refresh": "static",
+    "params": {
+      "goal": { "type": "int", "label": "Daily glasses", "default": "8", "min": 1, "max": 30 }
+    },
+    "blocks": [
+      {
+        "type": "hero",
+        "label": "WATER TODAY · {counter.water.streak}D STREAK",
+        "value": "{counter.water.value} / {param.goal}",
+        "detail": "{date.weekday} · {counter.water.pct:@goal}% of daily goal",
+        "badge": "HABIT",
+        "tone": "ok",
+        "symbol": "droplet",
+        "progress": "{counter.water.pct:@goal}"
+      },
+      {
+        "type": "dots",
+        "source": "counter.water.week",
+        "labels": ["M", "T", "W", "T", "F", "S", "S"]
+      },
+      {
+        "type": "chips",
+        "items": [
+          { "label": "+1 glass", "symbol": "droplet", "actionId": "counter:water:+1", "inline": true },
+          { "label": "Undo", "symbol": "prev", "actionId": "counter:water:-1", "inline": true },
+          { "label": "Reset", "symbol": "refresh", "actionId": "counter:water:reset", "inline": true }
+        ]
+      }
+    ]
+  }
+}

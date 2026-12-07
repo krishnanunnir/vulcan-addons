@@ -1,0 +1,32 @@
+{
+  "slug": "countdown",
+  "name": "Event Countdown",
+  "description": "Clean days-remaining countdown with configurable target date and progress bar.",
+  "author": "krishnanunnir",
+  "authorUrl": "https://github.com/krishnanunnir",
+  "official": true,
+  "tags": ["time", "countdown", "minimal"],
+  "card": {
+    "v": 1,
+    "id": "countdown",
+    "name": "Countdown",
+    "size": "4x2",
+    "refresh": "minute",
+    "params": {
+      "event": { "type": "text", "label": "Event name", "default": "NEW YEAR" },
+      "target": { "type": "date", "label": "Target date", "default": "2027-01-01" }
+    },
+    "blocks": [
+      {
+        "type": "hero",
+        "label": "{param.event}",
+        "value": "{countdown.@target.days}d",
+        "detail": "Until {countdown.@target.date}",
+        "badge": "{countdown.@target.pct}%",
+        "tone": "accent",
+        "symbol": "flame",
+        "progress": "{countdown.@target.pct}"
+      }
+    ]
+  }
+}

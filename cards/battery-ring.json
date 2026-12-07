@@ -1,0 +1,30 @@
+{
+  "slug": "battery-ring",
+  "name": "Battery Ring",
+  "description": "Compact 2×2 circular gauge showing battery percentage, charging bolt, and temperature.",
+  "author": "krishnanunnir",
+  "authorUrl": "https://github.com/krishnanunnir",
+  "official": true,
+  "tags": ["battery", "telemetry", "compact"],
+  "card": {
+    "v": 1,
+    "id": "battery-ring",
+    "name": "Battery Ring",
+    "size": "2x2",
+    "refresh": "battery",
+    "params": {
+      "label": { "type": "text", "label": "Label", "default": "POWER" },
+      "fahrenheit": { "type": "toggle", "label": "Temperature in °F", "default": false }
+    },
+    "blocks": [
+      {
+        "type": "ring",
+        "value": "{battery.pct}",
+        "label": "{param.label}",
+        "text": "{battery.pct}%",
+        "subtext": "{battery.charging_bolt}{battery.temp}",
+        "tone": "{battery.tone}"
+      }
+    ]
+  }
+}

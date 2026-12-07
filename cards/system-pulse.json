@@ -1,0 +1,48 @@
+{
+  "slug": "system-pulse",
+  "name": "System Pulse",
+  "description": "Full local device telemetry: battery health, RAM history sparkline, free storage and uptime.",
+  "author": "krishnanunnir",
+  "authorUrl": "https://github.com/krishnanunnir",
+  "official": true,
+  "tags": ["telemetry", "battery", "system"],
+  "card": {
+    "v": 1,
+    "id": "system-pulse",
+    "name": "System Pulse",
+    "size": "5x2",
+    "refresh": "battery",
+    "params": {
+      "fahrenheit": { "type": "toggle", "label": "Temperature in °F", "default": false },
+      "chart": { "type": "choice", "label": "History style", "options": ["bars", "line"], "default": "bars" }
+    },
+    "blocks": [
+      {
+        "type": "hero",
+        "label": "DEVICE TELEMETRY",
+        "value": "{battery.pct}%",
+        "detail": "{battery.state_label} · {battery.temp} · {battery.volts}V",
+        "badge": "{battery.state}",
+        "tone": "{battery.tone}",
+        "symbol": "bolt",
+        "progress": "{battery.pct}"
+      },
+      {
+        "type": "sparkline",
+        "source": "ram.history",
+        "style": "{param.chart}",
+        "minLabel": "RAM trend",
+        "maxLabel": "{ram.pct}%",
+        "altText": "RAM usage history"
+      },
+      {
+        "type": "columns",
+        "items": [
+          { "label": "RAM", "value": "{ram.used_gb}/{ram.total_gb}G" },
+          { "label": "FREE", "value": "{storage.free_gb} GB" },
+          { "label": "UPTIME", "value": "{device.uptime}" }
+        ]
+      }
+    ]
+  }
+}

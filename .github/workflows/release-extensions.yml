@@ -1,0 +1,40 @@
+name: Build Official Extension APKs
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. extensions-v0.1.0)"
+        required: true
+        default: "extensions-v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build official extension APKs
+        run: |
+          mkdir -p dist
+          for ext in vulcan-weather-extension vulcan-desk-extension vulcan-horizon-extension vulcan-pulse-extension; do
+            echo "=== Building $ext ==="
+            (cd "official-extensions/$ext" && chmod +x gradlew && ./gradlew assembleDebug --no-daemon)
+            cp "official-extensions/$ext/app/build/outputs/apk/debug/app-debug.apk" "dist/${ext}.apk"
+          done
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release create "$TAG" dist/*.apk dist/SHA256SUMS.txt \
+            --title "Official Vulcan Extensions ($TAG)" \
+            --notes "Built directly from \`official-extensions/\` with verified SHA-256 checksums."
