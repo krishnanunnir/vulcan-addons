@@ -1,12 +1,16 @@
 # Vulcan Addons
 
-Community directory and official extensions for [Vulcan Launcher](https://vulcanlauncher.dev) — live at **[addon.vulcanlauncher.dev](https://addon.vulcanlauncher.dev)**.
+Community directory and official extensions for **[Vulcan Launcher](https://github.com/krishnanunnir/vulcan-launcher)** ([vulcanlauncher.dev](https://vulcanlauncher.dev)) — live at **[addon.vulcanlauncher.dev](https://addon.vulcanlauncher.dev)**.
+
+- **Main Launcher Repo:** [krishnanunnir/vulcan-launcher](https://github.com/krishnanunnir/vulcan-launcher)
+- **Live Gallery:** [addon.vulcanlauncher.dev](https://addon.vulcanlauncher.dev)
+- **Card Maker:** [vulcanlauncher.dev/cards](https://vulcanlauncher.dev/cards/)
 
 Vulcan Launcher itself stays 100% offline with zero `INTERNET` permission. This repository hosts:
 
 1. **Cards (`cards/*.json`)** — Pure declarative `vulcan-card-1` JSON cards (≤ 8 KB, zero code execution). Browse with live Android previews on the website and import into Vulcan in one tap via a portable `#c=` link.
-2. **Extensions (`extensions/*.json`)** — Directory of Android extension APKs implementing Vulcan Extension Protocol v1. Every listing transparently shows its Android permissions and links directly to source + releases.
-3. **Official Extensions (`official-extensions/`)** — Source code for the 4 first-party Vulcan extensions (`Vulcan Weather`, `Vulcan Desk`, `Vulcan Horizon`, `Vulcan Pulse`), published via GitHub Releases with SHA-256 checksums.
+2. **Extensions (`extensions/*.json`)** — Directory of Android extension APKs implementing Vulcan Extension Protocol v1. Every listing transparently shows its Android permissions, card screenshot, and links directly to source + releases.
+3. **Official Extensions (`official-extensions/`)** — Source code for the 7 first-party Vulcan extensions (`Vulcan Weather`, `Vulcan Desk`, `Vulcan Horizon`, `Vulcan Pulse`, `Vulcan Tasks`, `Vulcan Currency`, `Vulcan Quotes`), published via [GitHub Releases](https://github.com/krishnanunnir/vulcan-addons/releases) with SHA-256 checksums.
 
 ---
 
